@@ -1,0 +1,598 @@
+{
+  "allRightsReserved": "©2024 Revenue Master - TODOS OS DIREITOS RESERVADOS",
+  "english": "Inglês",
+  "portuguese": "Português",
+  "home": {
+    "intro": "<span class='text-primary-1000 font-semibold'>Price Smarter ,</span> Grow Faster<br/>Revenue Management by<span class='text-primary-1000 font-semibold'>AI Masters.</span>",
+    "subIntro": "Na Revenue Master, capacitamos as empresas a maximizar a sua rentabilidade através de um software de gestão de receitas de última geração.",
+    "scheduleDemo": "Agendar uma Demonstração",
+    "companiesThatTrustUs": "Empresas que confiam em nós",
+    "keyFeatures": "Características Principais",
+    "keyTitle": "Desbloqueie o seu <span class='text-primary-1000 font-semibold'>Potencial de Receita</span> com soluções <span class='text-primary-1000 font-semibold'>alimentadas por IA</span>",
+    "keyDescription": "Na Revenue Master, temos orgulho em apresentar as nossas soluções avançadas de software de gestão de receitas, projetadas para capacitar empresas e maximizar a sua rentabilidade. Com a nossa tecnologia inovadora com IA, trazemos uma nova era de otimização inteligente de receitas para indústrias em todo o mundo.",
+    "keyFeature1": {
+      "title": "Liberte o seu Potencial de Receita",
+      "description": "As nossas soluções alimentadas por IA fornecem insights baseados em dados e recomendações estratégicas, revolucionando a forma como optimiza as suas estratégias de preços. Maximize os lucros, simplifique as operações e tome decisões baseadas em dados com facilidade. O nosso software permite-lhe alcançar um crescimento sustentável e navegar no cenário em evolução do seu setor."
+    },
+    "keyFeature2": {
+      "title": "Estratégias Personalizadas para o Sucesso",
+      "description": "Na Revenue Master, acreditamos que a tomada de decisões baseada em dados é a chave para o sucesso no ambiente de negócios acelerado de hoje. O nosso software é desenhado para fornecer às empresas dados precisos e oportunos, permitindo-lhes tomar decisões informadas que levam a melhores resultados de receita."
+    },
+    "keyFeature3": {
+      "title": "Informações de Negócio 360°",
+      "description": "Obtenha uma visão abrangente do seu negócio com as nossas poderosas capacidades de relatórios. O Revenue Master integra-se perfeitamente com o seu sistema de gestão de propriedade (PMS) e fornece dados em tempo real de todos os seus pontos de venda. Monitorize o desempenho, acompanhe a receita e mantenha-se a par das suas finanças com a nossa funcionalidade intuitiva de P&L ao vivo."
+    },
+    "keyFeature4": {
+      "title": "Tomada de Decisões em Tempo Real",
+      "description": "Os dias de suposições acabaram. Com o Revenue Master, pode tomar decisões inteligentes rapidamente. O nosso software oferece opções de deslocação em tempo real, permitindo-lhe adaptar e ajustar as suas estratégias de preços instantaneamente. Ganhe uma vantagem competitiva ao manter-se ágil e responsivo às dinâmicas do mercado."
+    },
+    "solutions": {
+      "description": "Descubra as <span class=\"text-primary-1000 font-semibold\"> Soluções Poderosas</span> da Revenue Master",
+      "explore": "Explorar",
+      "title": "Soluções"
+    },
+    "solution1": {
+      "title": "Algoritmos Avançados de IA",
+      "description": "Aproveite o poder da inteligência artificial para obter insights valiosos sobre tendências de mercado, comportamento do cliente e dados em tempo real."
+    },
+    "solution2": {
+      "title": "Estratégias de Preços Personalizadas",
+      "description": "Adaptado às necessidades exclusivas do seu negócio, o nosso software cria estratégias de preços personalizadas que impulsionam o crescimento da receita e maximizam a rentabilidade."
+    },
+    "solution3": {
+      "title": "Tomada de Decisões em Tempo Real",
+      "description": "Mantenha-se ágil e responsivo com as nossas opções de displacement em tempo real, permitindo-lhe adaptar rapidamente as estratégias de preços."
+    },
+    "solution4": {
+      "title": "Informações Abrangentes de Negócio",
+      "description": "Obtenha uma visão de 360° do seu negócio com as nossas capacidades de relatórios integrados, fornecendo dados em tempo real de todos os pontos de venda e um P&L ao vivo."
+    },
+    "solution5": {
+      "title": "Previsões Futuras",
+      "description": "Liberte o potencial da aprendizagem automática com as capacidades avançadas da Revenue Master, que derivam insights de decisões de preços passadas e comportamento do cliente, permitindo previsões precisas de vendas futuras e tendências de receita."
+    },
+    "solution6": {
+      "title": "Informações em Tempo Real",
+      "description": "Eleve o seu negócio com painéis personalizáveis e relatórios em tempo real, oferecendo uma visão abrangente do seu desempenho de receita. Estas ferramentas permitem-lhe identificar oportunidades de melhoria, garantindo uma tomada de decisão proactiva rapidamente."
+    },
+    "solution7": {
+      "title": "Eficiência Aprimorada do Fluxo de Trabalho",
+      "description": "Aproveite o poder da inteligência artificial para obter insights valiosos sobre tendências de mercado, comportamento do cliente e dados em tempo real."
+    },
+    "aboutUs": {
+      "title": "Sobre Nós",
+      "subTitle": "<p>Saiba mais</p><p class='text-primary-1000 font-semibold'> Sobre Nós</p>",
+      "description": "A nossa equipa é composta por um grupo diversificado de especialistas do setor, cientistas de dados e engenheiros de software dedicados a revolucionar a gestão de receitas. Unimo-nos para criar uma solução baseada em IA que maximiza a rentabilidade para os nossos clientes. A vasta experiência da nossa equipa, o compromisso com a excelência e a dedicação inabalável ao sucesso do cliente impulsionam o desenvolvimento e o sucesso da Revenue Master.",
+      "knowMore": "Saiba mais"
+    },
+    "reviews": {
+      "title": "Avaliações dos Nossos Clientes",
+      "subTitle": "Avaliações <span class='text-primary-1000 font-semibold'> Esclarecedoras dos Clientes</span>",
+      "name1": "Sarah Johnson",
+      "shortDescription1": "CFO na Tech Innovations Inc",
+      "description1": "“A nossa experiência com o Revenue Master tem sido excecional. As ferramentas de gestão de receitas fornecidas simplificaram significativamente os nossos processos financeiros. Como CFO, os insights obtidos foram inestimáveis na tomada de decisões estratégicas. Altamente recomendado!”",
+      "name2": "Michael Rodriguez",
+      "shortDescription2": "Diretor de Finanças na Global Solutions Ltd",
+      "description2": "\"Experimentei várias plataformas de gestão de receitas, e o Revenue Master destaca-se como um divisor de águas. A interface amigável e as análises robustas capacitaram a nossa equipa financeira. O nosso acompanhamento de receitas nunca foi tão preciso e eficiente.\"",
+      "name3": "Emily Thompson",
+      "shortDescription3": "CEO da Creative Ventures Agency",
+      "description3": "\"A Revenue Master revolucionou a forma como lidamos com a receita na Creative Ventures. As opções de personalização e os relatórios em tempo real deram-nos uma vantagem competitiva. Parabéns à equipa por criar uma plataforma que realmente entende as necessidades das empresas.\"",
+      "name4": "David Chen",
+      "shortDescription4": "Analista Financeiro na Stellar Services Corp",
+      "description4": "\"Tenho usado o Revenue Master há mais de um ano e ele superou as minhas expectativas. As funcionalidades de previsão foram fundamentais para ajudar a nossa empresa a manter-se à frente das tendências do mercado. Uma ferramenta indispensável para qualquer analista financeiro.\"",
+      "name5": "Lisa Patel",
+      "shortDescription5": "VP de Operações na Dynamic Tech Solutions",
+      "description5": "\"Implementar o Revenue Master foi um divisor de águas para as nossas operações. As funcionalidades colaborativas melhoraram a comunicação entre os departamentos e os insights de dados em tempo real capacitaram-nos a otimizar eficazmente os nossos fluxos de receita. Uma ferramenta fantástica para o crescimento dos negócios.\"",
+      "name6": "James Miller",
+      "shortDescription6": "Gestor de Desenvolvimento na Tech Innovations",
+      "description6": "\"Não posso falar o suficiente sobre o impacto que o Revenue Master teve nos nossos negócios. Como Gestor de Desenvolvimento, ter acesso a projeções de receita precisas e tendências de mercado é crucial.\""
+    },
+    "joinTheRevenueMasterCommunity": "Junte-se à Comunidade Revenue Master!",
+    "masterCommunityDesc": "Dê o salto para o futuro da gestão de receitas. Agende uma demonstração personalizada hoje e desbloqueie o potencial de receita do seu negócio com o Revenue Master.",
+    "joinOurNewsletter": "Junte-se à Nossa Newsletter",
+    "blog": {
+      "title": "Últimas Publicações no Blog",
+      "readAllBlogPosts": "Ler Todas as Publicações do Blog",
+      "readMore": "Saiba Mais"
+    },
+    "blogPost1": {
+      "title": "Capacidade Preditiva: Como a IA Revoluciona a Gestão de Receitas de Hotéis através da Análise Preditiva",
+      "description": "Antecipando a Demanda, Maximizando Reservas e Aumentando os Lucros com Insights Preditivos Baseados em IA."
+    },
+    "blogPost2": {
+      "title": "O Caminho Inteligente para a Rentabilidade: Integrar a IA na sua Caixa de Ferramentas de Gestão de Receitas",
+      "description": "Dicas Práticas e Estratégias para Implementar Soluções de IA para Aumentar a Receita e Manter-se à Frente no Ambiente de Negócios Competitivo de Hoje."
+    },
+    "blogPost3": {
+      "title": "Fazer Check-In: Navegar no Futuro da Gestão de Receitas Hoteleiras com IA - Tendências da Indústria Exploradas",
+      "description": "Insights sobre Tecnologias Emergentes, Mudanças Estratégicas e a Próxima Onda de Inovação em Receitas de Hospitalidade."
+    }
+  },
+  "company": "Empresa",
+  "newsletter": "Newsletter",
+  "ourPartners": "Os Nossos Parceiros",
+  "resources": "Recursos",
+  "blog": "Blog",
+  "faq": "Perguntas Frequentes",
+  "demo": "Demonstração",
+  "followUs": "Siga-nos",
+  "privacyPolicy": "Política de Privacidade",
+  "termsConditions": "Termos e Condições",
+  "cookiePolicy": "Política de Cookies",
+  "unleashYourRevenuePotencial": "Preços Mais Inteligentes, Crescimento Mais Rápido.",
+  "language": "Idioma",
+  "subscribeToOurNewsletter": "Subscreva a Nossa Newsletter",
+  "submit": "Enviar",
+  "login": "Iniciar Sessão",
+  "scheduleADemo": "Agendar uma Demonstração",
+  "SEO": {
+    "defaultDescription": "A Revenue Master é uma plataforma que o ajuda a gerir a sua receita e a crescer o seu negócio.",
+    "defaultKeywords": "receita, negócios, gestão, crescer, lucro, estratégia, expansão, marketing, desenvolvimento, inovação, liderança, eficiência, produtividade, optimização, investimento, operações, análise, financeiro, desempenho, vendas, cliente, soluções, planeamento, competitivo, mercado, sucesso, oportunidade, branding, sustentabilidade, automação, tecnologia, crescimento, rentabilidade, empreendedorismo, comércio, escalabilidade, networking, melhoria, fluxos de receita, redução de custos, criação de valor, margem de lucro, saúde financeira, participação de mercado, ROI (Retorno sobre o Investimento), planeamento estratégico, business intelligence, retenção de clientes, estratégia de expansão, optimização de receitas, transformação de negócios, excelência operacional",
+    "defaultTitle": "Página Inicial",
+    "companyDescription": "Descrição da página da empresa",
+    "resourcesDescription": "Descrição da página de recursos",
+    "solutionsDescription": "Descubra as nossas soluções abrangentes projectadas para desbloquear o seu potencial de receita. Explore as nossas funcionalidades e benefícios, confiadas por parceiros líderes. Agende uma demonstração hoje e utilize a nossa calculadora de receita para maximizar o crescimento do seu negócio.",
+    "productTitle": "Produto",
+    "productKeywords": "Ferramentas de análise de negócios, preços orientados por IA, painéis de desempenho, insights de mercado, previsão de negócios, soluções de gestão de receita, tomada de decisão baseada em dados, análise de pequenas empresas, estratégias de negócios avançadas, soluções de dados empresariais",
+    "productDescription": "O nosso Plano de Negócios oferece ferramentas essenciais, incluindo relatórios abrangentes e painéis de desempenho, ideais para pequenas empresas que procuram análises e conhecimentos fundamentais para impulsionar o crescimento. Actualize para o Plano Inteligente para obter funcionalidades de preços orientados por IA e nível de optimização, juntamente com relatórios avançados e painéis de desempenho, perfeitos para empresas que pretendem melhorar a sua tomada de decisões orientada por dados. O Plano Avançado inclui insights de mercado, previsão e suporte à decisão, além de todas as funcionalidades do Plano Inteligente, concebido para empresas prontas para levar a sua estratégia ao próximo nível com análises aprofundadas. O Plano Master oferece o conjunto completo das nossas poderosas ferramentas, incluindo a gestão de receitas, ideal para empresas que procuram maximizar receitas e eficiência operacional com soluções de dados avançadas.",
+    "solutionsTitle": "Soluções",
+    "solutionsKeywords": "soluções, potencial de receita, funcionalidades, benefícios, parceiros de confiança, agendar uma demonstração, calculadora de receita",
+    "aboutUsTitle": "Sobre Nós",
+    "aboutUsDescription": "Saiba mais sobre os valores fundamentais, a missão e a promessa da marca da nossa empresa. Descubra porque somos um líder confiável no setor, comprometidos em revolucionar o horizonte. Explore a nossa abordagem única e veja porque os nossos valores nos diferenciam.",
+    "aboutUsKeywords": "sobre nós, valores fundamentais, missão, promessa da marca, líder confiável, abordagem única",
+    "contactUsTitle": "Contacte-nos",
+    "contactUsDescription": "Entre em contacto com a Revenue Master para explorar as nossas soluções e conectar-se com a nossa equipa. Descubra oportunidades de carreira, siga-nos nas redes sociais e junte-se à comunidade Revenue Master para maximizar o seu potencial de receita.",
+    "contactUsKeywords": "Contacte a Revenue Master, equipa Revenue Master, carreira na Revenue Master, conectar-se com a Revenue Master, comunidade Revenue Master, siga a Revenue Master, soluções Revenue Master, maximizar potencial de receita",
+    "careerTitle": "Carreira",
+    "careerDescription": "Explore oportunidades de carreira emocionantes na Revenue Master. Junte-se à nossa equipa inovadora e desempenhe um papel vital na definição do futuro da gestão de receitas. Descubra posições abertas em vários departamentos, incluindo engenharia, design, marketing e vendas. Candidate-se agora e desenvolva a sua carreira connosco!",
+    "careerKeywords": "carreiras Revenue Master, oportunidades de emprego, oportunidades de carreira, empregos em gestão de receitas, empregos em engenharia, empregos em design, empregos em marketing, empregos em vendas, junte-se à nossa equipa, empresa inovadora, candidate-se agora, crescimento na carreira, empregos em tecnologia, posições abertas, vagas de emprego",
+    "careerDetailKeywords": "detalhes do emprego na Revenue Master, carreira na Revenue Master, responsabilidades do emprego, requisitos do emprego, benefícios do emprego, detalhes da posição aberta, candidatura ao emprego, carreira em gestão de receitas, localização do emprego, oportunidades de carreira, empregos em empresa inovadora, junte-se à nossa equipa, formulário de candidatura, descrição detalhada do emprego, empregos em gestão de receitas, candidate-se agora, crescimento na carreira, vagas de emprego, detalhes de empregos em tecnologia, detalhes de empregos em engenharia, detalhes de empregos em design, detalhes de empregos em marketing, detalhes de empregos em vendas",
+    "blogTitle": "Blog",
+    "blogDescription": "Descubra os insights e tendências mais recentes em gestão de receitas, inteligência artificial, análise preditiva e tendências da indústria no blog da Revenue Master. Mantenha-se atualizado com artigos de especialistas e participe na conversa sobre como optimizar as suas estratégias de negócios. Explore as nossas publicações recentes no blog e encontre recursos valiosos adaptados aos seus interesses.",
+    "blogKeywords": "blog da Revenue Master, insights em gestão de receitas, artigos de inteligência artificial, blog de análise preditiva, tendências da indústria, optimização de negócios, artigos de especialistas, publicações recentes no blog, estratégias de negócios, tendências de marketing, IA nos negócios, análise de dados, recursos do blog, insights de negócios, ler mais, últimas publicações",
+    "blogDetailKeywords": "detalhes do blog da Revenue Master, blog de gestão de receitas, IA na gestão de receitas, detalhes das publicações do blog, blog de optimização de negócios, insights de marketing, blog de análise preditiva, autor do blog, publicações recentes no blog, ler mais, artigos de estratégia de negócios, insights de gestão de receitas, blog de análise de dados, opiniões de especialistas, tendências da indústria, categorias do blog, tecnologia de IA nos negócios, SEO para publicações do blog, ler todas as publicações do blog",
+    "scheduleDemoTitle": "Agendar uma Demonstração",
+    "scheduleDemoDescription": "Descubra como a Revenue Master pode revolucionar o seu negócio com a nossa demonstração abrangente de agendamento. Saiba mais sobre as principais funcionalidades, incluindo gestão eficiente de quartos e preferências de idioma. Inscreva-se agora para experimentar um processo simplificado adaptado às suas necessidades. Entre em contacto connosco para agendar a sua demonstração e transformar as operações do seu negócio hoje!",
+    "scheduleDemoKeywords": "RevenueMaster, demonstração de agendamento de negócios, gestão de quartos, preferências de idioma, transformação de negócios, agendamento eficiente, inscrição para demonstração, simplificação das operações de negócios, funcionalidades de agendamento, revolução de negócios",
+    "eventsTitle": "Eventos",
+    "eventsDescription": "Esta página fornece informações detalhadas sobre eventos futuros e passados, incluindo datas, descrições e categorias. Descubra os nossos eventos em destaque, próximos eventos e pós-eventos com insights detalhados. Explore e mantenha-se atualizado com as nossas listas abrangentes de eventos.",
+    "eventsKeywords": "eventos, próximos eventos, eventos passados, detalhes dos eventos, descrições dos eventos, datas dos eventos, categorias dos eventos, eventos em destaque, listas de eventos, atualizações de eventos"
+  },
+  "product": {
+    "title": "Encontre o ajuste perfeito para as necessidades do seu negócio",
+    "subTitle": "Escolha o melhor plano adaptado às suas necessidades:",
+    "monthly": "Mensalmente",
+    "yearly": "Anualmente",
+    "montlyBasis": "Base mensal",
+    "yearlyBasis": "Base anual - 20%",
+    "BUSINESS": "NEGÓCIOS",
+    "BI": "BI",
+    "rateShopperAPI": "API de Comparação de Tarifas",
+    "pickup": "Pickup",
+    "OTB": "OTB",
+    "B": {
+      "IRateShopper": "B.I + Comparação de Tarifas",
+      "I_RateShopperAPI": "B.I + API de Comparação de Tarifas"
+    },
+    "perRoom": "/por quarto",
+    "KeyFeatures": "Características Principais:",
+    "bookADemo": "Agendar uma Demonstração →",
+    "businessSmartPricing": "Negócios + Preços Inteligentes",
+    "SMART": "INTELIGENTE",
+    "smartPricing": "Preços Inteligentes",
+    "marketInsights": "Insights de Mercado",
+    "segmentation": "Segmentação",
+    "ADVANCED": "AVANÇADO",
+    "MASTER": "MASTER",
+    "allInclusive": "Tudo Incluído",
+    "masterDescription": "Os nossos mestres certificados em receitas cuidarão da sua estratégia de preços e receitas. Nunca mais precisará de se preocupar com a precificação de quartos ou optimização de receitas.",
+    "benefit1": {
+      "title": "Onboarding Gratuito",
+      "description": "Explore os nossos planos de preços com um processo de integração sem complicações e gratuito. Sem custos ocultos, apenas um início rápido para encontrar o plano certo para si."
+    },
+    "benefit2": {
+      "title": "Sem Custos Ocultos",
+      "description": "Conosco, o que vê é o que obtém. Os nossos preços são transparentes e não há custos ocultos. Junte-se agora para uma experiência simples e sem preocupações."
+    },
+    "benefit3": {
+      "title": "Configuração Gratuita",
+      "description": "Experimente uma configuração sem custos quando escolhe a nossa página de preços. É rápido, simples e guiado por especialistas. Junte-se a nós hoje!"
+    },
+    "benefit4": {
+      "title": "Cancele a Qualquer Momento",
+      "description": "Com a nossa página de preços, tem a liberdade de cancelar a qualquer momento. Não há compromissos de longo prazo ou taxas ocultas. É a sua escolha, sem complicações. Junte-se a nós hoje!"
+    },
+    "ourPlans": "Veja como os nossos planos se comparam",
+    "table": {
+      "row1": "Relatórios e Dashboards de Desempenho",
+      "row2": "Baseado na Cloud",
+      "row3": "Compatível com Dispositivos Móveis",
+      "row4": "Visualização Personalizável e Abrangente",
+      "row5": "Multi-Propiedade",
+      "row6": "Nível de Otimização",
+      "row7": "Preços (IA)",
+      "row8": "Assistente Virtual de RM",
+      "row9": "Preço de grupo",
+      "row10": "Previsão",
+      "row11": "Informações de Mercado",
+      "col1": "INCLUSÕES DO PRODUTO",
+      "col2": "NEGÓCIOS",
+      "col3": "INTELIGENTE",
+      "col4": "AVANÇADO"
+    }
+  },
+  "productName": "Produto",
+  "solutions": {
+    "title": "SOLUÇÕES",
+    "subTitle": "A grande novidade:<p class=\"text-primary-1000 font-semibold\">Assistente Virtual</p>",
+    "description": "A inteligência decisória é uma abordagem prática que melhora a tomada de decisões organizacionais. Modela decisões como processos e usa inteligência, análises e IA para informá-las e refiná-las. Este método apoia e aprimora a tomada de decisões humana e tem potencial para automação através de análises aumentadas e simulações.",
+    "scheduleDemo": "Agendar uma Demonstração",
+    "revenueCalculator": "Calculadora de Receita",
+    "feature_1": {
+      "title": "Tomada de Decisões em Tempo Real",
+      "description": "Adapte e ajuste as suas estratégias de preços instantaneamente com as nossas opções de deslocamento em tempo real, garantindo que seja competitivo num mercado dinâmico."
+    },
+    "feature_2": {
+      "description": "Aproveite os algoritmos avançados de IA para analisar tendências de mercado, comportamento do cliente e dados em tempo real, permitindo-lhe tomar decisões de preços informadas.",
+      "title": "Optimização de Preços"
+    },
+    "feature_3": {
+      "title": "Estratégias Personalizadas",
+      "description": "O nosso software cria estratégias de preços personalizadas que se alinham com os seus objetivos de negócios, segmentos de clientes-alvo e canais online."
+    },
+    "feature_4": {
+      "title": "Insights Abrangentes",
+      "description": "Obtenha uma visão de 360° do seu negócio com as nossas capacidades de relatórios integrados, fornecendo dados em tempo real de todos os pontos de venda e um P&L ao vivo."
+    },
+    "benefit_1": {
+      "title": "Uma Ferramenta de Optimização de Receitas",
+      "description": "Com um algoritmo que reduz 60% do tempo de análise e tomada de decisão humana para apenas 5%."
+    },
+    "benefit_2": {
+      "title": "Marketing em Escala",
+      "description": "Capacitamos empresas para alcançarem o público certo de forma eficiente, com soluções de marketing escaláveis e orientadas por dados, projetadas para aumentar a receita e o envolvimento."
+    },
+    "benefit_3": {
+      "title": "Equipa de Especialistas",
+      "description": "Alocados para ajudar empresas a crescer online."
+    },
+    "UNLEASHYOURREVENUEPOTENTIAL": "Liberte O SEU POTENCIAL DE RECEITA",
+    "unlockYourRevenuePotential": "Desbloqueie o seu <span class=\"text-primary-1000 font-semibold\">Potencial de Receita</span> com soluções <span class=\"text-primary-1000 font-semibold\">alimentadas por IA</span>"
+  },
+  "solutionsName": "Soluções",
+  "aboutUs": {
+    "title": "Sobre Nós",
+    "subTitle": "Revolucionando:<span class=\"text-primary-1000 font-semibold\"> Gestão de Receitas</span> com IA.",
+    "description": "Na Revenue Master, acreditamos que a optimização inteligente de receitas é a chave para o sucesso no mercado competitivo de hoje. Os nossos algoritmos avançados de IA e soluções de software de última geração capacitam as empresas a tomar decisões baseadas em dados e a maximizar a sua rentabilidade.",
+    "keyDescription1": "Na Revenue Master, a nossa missão é capacitar empresas do setor da hospitalidade a desbloquear todo o seu potencial de receita. Alcançamos isso através da disponibilização de software de gestão de receitas inovador, potenciado por IA, e orientação especializada.",
+    "keyDescription2": "O nosso compromisso é ajudar as empresas a otimizar as suas estratégias de preços, aumentar a rentabilidade e manter-se à frente num mercado em constante evolução, impulsionando o sucesso dos nossos clientes e fornecendo resultados mensuráveis.",
+    "brandPrimise": "PROMESSA DA MARCA",
+    "revolutionHorizon": "<span class=\"text-white\">A<span class=\"text-primary-1000 font-semibold\"> Revolução</span> está no <span class=\"text-primary-1000 font-semibold\">Horizonte</span></span>",
+    "coreValues": "VALORES FUNDAMENTAIS",
+    "whyChooseUs": "Porquê <span class=\"text-primary-1000 font-semibold\">Escolher-nos?</span>",
+    "coreValues1": {
+      "title": "Inovação",
+      "description": "Abraçamos a inovação contínua, aproveitando os avanços mais recentes em IA e aprendizagem automática para fornecer soluções de ponta."
+    },
+    "coreValues2": {
+      "title": "Foco no Cliente",
+      "description": "Priorizamos o sucesso dos nossos clientes, ouvindo as suas necessidades e fornecendo soluções personalizadas que geram resultados."
+    },
+    "coreValues3": {
+      "title": "Especialização",
+      "description": "Dedicamo-nos a tornar-nos especialistas do setor, partilhando os nossos conhecimentos e insights para ajudar as empresas a prosperar."
+    },
+    "coreValues4": {
+      "title": "Integridade",
+      "description": "Mantemos os mais altos padrões de integridade nas nossas relações com clientes, parceiros e membros da equipa."
+    },
+    "coreValues5": {
+      "title": "Flexibilidade",
+      "description": "Compreendemos que cada empresa é única. O nosso software é flexível e personalizável, adaptado para atender às diversas necessidades dos nossos clientes."
+    },
+    "coreValues6": {
+      "title": "Baseado em Dados",
+      "description": "Tomamos decisões com base em dados e análises, garantindo que os nossos clientes tenham os insights necessários para ter sucesso."
+    },
+    "coreValues7": {
+      "title": "Colaboração",
+      "description": "Acreditamos no poder da colaboração, tanto dentro da nossa equipa como com os nossos clientes, para alcançar o sucesso mútuo."
+    },
+    "coreValues8": {
+      "title": "Orientação para Resultados",
+      "description": "O nosso foco está em entregar resultados tangíveis, ajudando as empresas a alcançar crescimento de receita e uma vantagem competitiva nos seus setores."
+    }
+  },
+  "aboutUsTitle": "Sobre nós",
+  "contactUs": {
+    "connectRevenueMaster": "Conecte-se com a Revenue Master",
+    "description": "Estamos aqui para ajudar e ansiosos para ouvi-lo! Entre em contacto connosco através de qualquer um dos seguintes canais:",
+    "contactUs1": {
+      "title": "Apoio ao Cliente",
+      "description": "Perguntas sobre as nossas soluções de receita alimentadas por IA ou precisa de assistência?",
+      "buttonLabel": "Envie-nos um email"
+    },
+    "contactUs2": {
+      "title": "Vendas & Parcerias",
+      "description": "Interessado em explorar como as nossas estratégias de IA podem aumentar a sua receita? Contacte a nossa equipa de vendas.",
+      "buttonLabel": "Contacte-nos"
+    },
+    "contactUs3": {
+      "description": "Para informações gerais ou outras questões",
+      "title": "Consultas Gerais",
+      "buttonLabel": "Contacte-nos"
+    },
+    "contactUs4": {
+      "title": "Visite-nos",
+      "description": "Visite o nosso escritório. Gostaríamos de discutir como as nossas soluções de IA podem beneficiar o seu negócio.",
+      "buttonLabel": "O Nosso Endereço"
+    },
+    "connectWithUs": "CONECTE-SE CONNOSCO",
+    "followUs": "Siga-nos nas <span class=\"text-primary-1000 font-semibold\">Redes Sociais</span>",
+    "checkPositions": "Verifique as nossas posições.",
+    "interestedCareerRevenueMaster": "Interessado numa carreira na <span class=\"text-primary-1000 font-semibold\">Revenue Master?</span>",
+    "joinUs": "Junte-se a nós"
+  },
+  "contactUsPage": "Contacte-nos",
+  "career": {
+    "title": "CARREIRA",
+    "subTitle": "Junte-se à nossa equipa <p class=\"font-semibold text-primary-1000\">de Mestres</p>",
+    "description": "Descubra oportunidades de carreira emocionantes na Revenue Master, onde a inovação encontra a hospitalidade. Junte-se à nossa equipa dinâmica e desempenhe um papel vital na definição do futuro da gestão de receitas de hotéis. Explore funções diversificadas que atendem às suas habilidades, seja apaixonado por tecnologia, análise de dados ou experiência do cliente. Impulsione o seu crescimento profissional connosco e faça parte da revolução na forma como os hotéis optimizam receitas. Explore o seu potencial na Revenue Master hoje.",
+    "openPositions": "Posições Abertas",
+    "locations": "Localizações",
+    "departments": "Todos os Departamentos",
+    "viewAllPositions": "Ver Todas as Posições",
+    "slug": {
+      "allPositions": "<   Todas as posições",
+      "applyForThisPosition": "Candidate-se para esta posição"
+    },
+    "openPosition_1": {
+      "type": "Gestão de Receitas",
+      "title": "Especialista em Optimização de Preços",
+      "description": "Descubra oportunidades de carreira emocionantes na Revenue Master, onde a inovação encontra a hospitalidade. Junte-se à nossa equipa dinâmica e desempenhe um papel vital na definição do futuro da gestão de receitas de hotéis. Explore funções diversificadas que atendem às suas habilidades, seja apaixonado por tecnologia, análise de dados ou experiência do cliente. Impulsione o seu crescimento profissional connosco e faça parte da revolução na forma como os hotéis optimizam receitas. Explore o seu potencial na Revenue Master hoje.",
+      "location": "Porto, Portugal",
+      "area": {
+        "description": "No coração da nossa equipa de Gestão de Receitas, contribuirá para o desenvolvimento e execução de estratégias de preços avançadas. Colaborando com equipas multifuncionais, aproveitará o poder da inteligência artificial para maximizar a rentabilidade e garantir o sucesso dos nossos clientes no competitivo setor da hospitalidade."
+      },
+      "responsibilities_1": "Analisar tendências de mercado, paisagens competitivas e comportamento do cliente para informar as decisões de preços.",
+      "responsibilities_2": "Utilizar algoritmos alimentados por IA para optimizar estruturas de preços, respondendo às flutuações de demanda em tempo real.",
+      "responsibilities_3": "Colaborar com a equipa de tecnologia para refinar e aprimorar os modelos de preços para melhoria contínua.",
+      "responsibilities_4": "Conduzir avaliações regulares de desempenho e fornecer insights accionáveis para impulsionar o crescimento da receita.",
+      "responsibilities_5": "Manter-se atualizado sobre as tendências do setor e os avanços na optimização de preços e gestão de receitas.",
+      "requirements_1": "Licenciatura em Negócios, Economia ou área relacionada.",
+      "requirements_2": "Experiência comprovada em optimização de preços, de preferência nos setores de hospitalidade ou tecnologia.",
+      "requirements_3": "Familiaridade com ferramentas de IA e capacidade de interpretar insights baseados em dados.",
+      "requirements_4": "Fortes habilidades analíticas e de resolução de problemas.",
+      "requirements_5": "Excelentes habilidades de comunicação e colaboração.",
+      "benefits_1": "Salário competitivo de acordo com a experiência.",
+      "benefits_2": "Programas de saúde e bem-estar para apoiar um estilo de vida equilibrado.",
+      "benefits_3": "Oportunidades de desenvolvimento profissional para aprimorar as suas habilidades.",
+      "benefits_4": "Ambiente de trabalho colaborativo e inclusivo.",
+      "benefits_5": "Oportunidade de moldar o futuro da Gestão de Receitas com IA.",
+      "slug": "especialista-em-optimização-de-preços"
+    },
+    "openPosition_2": {
+      "type": "Análise de Dados e Ciência",
+      "title": "Analista de Dados",
+      "slug": "analista-de-dados"
+    },
+    "openPosition_3": {
+      "type": "Tecnologia",
+      "title": "Desenvolvedor de Algoritmos de Preços",
+      "slug": "desenvolvedor-de-algoritmos-de-preços"
+    },
+    "openPosition_4": {
+      "type": "Serviço ao Cliente",
+      "title": "Gestor de Relacionamento com o Cliente",
+      "slug": "gestor-de-relacionamento-com-o-cliente"
+    },
+    "openPosition_5": {
+      "type": "Pesquisa",
+      "title": "Pesquisador de Inteligência de Mercado",
+      "slug": "pesquisador-de-inteligência-de-mercado"
+    },
+    "openPosition_6": {
+      "type": "Desenvolvimento de Produto",
+      "title": "Gestor de Produto de IA",
+      "slug": "gestor-de-produto-de-ia"
+    },
+    "openPosition_7": {
+      "type": "Marketing",
+      "title": "Especialista em Marketing Digital",
+      "slug": "especialista-em-marketing-digital"
+    },
+    "openPosition_8": {
+      "type": "Administração de TI",
+      "title": "Administrador de Sistemas de IA para Hospitalidade",
+      "slug": "administrador-de-sistemas-de-ia-para-hospitalidade"
+    },
+    "detailPage": {
+      "responsibilities": "Responsabilidades:",
+      "requirements": "Requisitos:",
+      "benefits": "Benefícios:"
+    }
+  },
+  "dropdown": {
+    "selectOptions": "Selecione opções",
+    "selectAnOption": "Selecione uma opção"
+  },
+  "careerPage": "Carreira",
+  "blogPage": {
+    "discoverMoreOurBlogHub": "Descubra Mais: O Nosso Hub de Blog",
+    "category1": "Inteligência Artificial",
+    "title1": "Elevando os Lucros: Liberando o Poder da IA na Gestão de Receitas Hoteleiras",
+    "description1": "O nosso software cria estratégias de preços personalizadas que se alinham com os seus objetivos de negócios, segmentos de clientes-alvo e canais online.",
+    "category2": "Gestão de Receitas",
+    "category3": "Análise Preditiva",
+    "category4": "Tendências da Indústria",
+    "all": "Todos",
+    "recentPosts": "Publicações Recentes",
+    "seeAll": "Ver todos",
+    "slug": {
+      "allPosts": "< Todas as publicações"
+    },
+    "searchResults": "Resultados da pesquisa",
+    "noSearchResults": "Sem results"
+  },
+  "close": "Fechar",
+  "firstName": "Primeiro nome",
+  "lastName": "Último nome",
+  "phoneNumber": "Número de Telefone",
+  "email": "Email",
+  "linkedinProfileURL": "URL do Perfil LinkedIn",
+  "personalWebsite": "Website Pessoal",
+  "insertFirstName": "Insira o Primeiro Nome",
+  "insertLastName": "Insira o Último Nome",
+  "insertPhoneNumber": "Insira o Número de Telefone",
+  "insertEmail": "Insira o Email",
+  "insertLinkedinProfileURL": "Insira o URL do Perfil LinkedIn",
+  "insertPersonalWebsite": "Insira o Website Pessoal",
+  "personalNote": "Nota Pessoal ",
+  "insertPersonalNote": "Insira a Nota Pessoal",
+  "resume": "Currículo",
+  "attachResume": "Anexar Currículo",
+  "coverLetter": "Carta de Apresentação",
+  "attachCoverLetter": "Anexar Carta de Apresentação",
+  "attachPortfolio": "Anexar Portfólio",
+  "portfolio": "Portfólio",
+  "pleaseSelectAValidPDFFile": "Por favor, selecione um ficheiro PDF válido",
+  "remove": "Remover",
+  "firstNameRequired": "Primeiro nome obrigatório",
+  "lastNameRequired": "Último nome obrigatório",
+  "phoneNumberRequired": "Número de telefone obrigatório",
+  "emailRequired": "Email obrigatório",
+  "invalidEmail": "Email inválido",
+  "resumeRequired": "Currículo obrigatório",
+  "aboutUsDescription": "Bem-vindo à Revenue Master — Dominando a Receita Hoteleira com IA. Liberte a inovação, conheça a nossa equipa e eleve o seu jogo de hospitalidade com soluções inteligentes.",
+  "careerDescription": "Oportunidades de Carreira: Redefina a Receita Hoteleira com IA na Revenue Master. Junte-se a nós na definição do futuro da hospitalidade.",
+  "contactUsDescription": "Contacte a Revenue Master para Soluções de Receita Hoteleira alimentadas por IA. Eleve a sua estratégia connosco. Entre em contacto nas nossas plataformas sociais.",
+  "learnMore": "Saiba Mais",
+  "blogDescription": "Desbloqueie Insights Alimentados por IA: Mantenha-se à Frente na Gestão de Receitas Hoteleiras. Explore o nosso blog na Revenue Master.",
+  "scheduleDemo": "Agendar uma Demonstração",
+  "scheduleDemoDescription": "Optimise a Sua Receita com Precisão: Liberte o Poder da Gestão de Receitas alimentada por IA. Agende uma Demonstração Hoje e Experimente a Tomada de Decisões Mais Inteligente em Acção!",
+  "eventsPage": "Eventos",
+  "eventsDescription": "Experimente o Poder dos Eventos Impactantes da Nossa Marca: Explore Conferências Envolventes, Workshops e Experiências Adaptadas para o Sucesso das Receitas!",
+  "schedule": {
+    "scheduleYourDemo": "AGENDAR A SUA DEMONSTRAÇÃO",
+    "subTitle": "Pronto para Experienciar <p class=\"font-semibold text-primary-1000\">Revenue Master?</p>",
+    "feature1": "Aprende e faz <span class=\"font-bold\">o trabalho pesado por si.</span>",
+    "feature2": "<span class=\"font-bold\">Rápido de implementar, sem complicações.</span>",
+    "feature3": "Otimize o desempenho com <span class=\"font-bold\">insights-chave.</span>",
+    "feature4": "Maximize a receita com <span class=\"font-bold\">estratégias em tempo real.</span>",
+    "DiscoverHowRevenueMasterCanRevolutionizeYourBusiness": "Descubra como <span class=\"text-primary-1000 font-bold\">Revenue Master</span> pode <span class=\"text-primary-1000 font-bold\">Revolucionar</span> o seu Negócio",
+    "businessEmail": "Email Comercial",
+    "country": "País",
+    "preferredLanguage": "Idioma Preferido",
+    "numberOfRooms": "Número de Quartos",
+    "agree": "Concordo que a Revenue Master armazene e processe as minhas informações pessoais enviadas. Enviaremos as informações solicitadas e outros conteúdos relevantes. Pode cancelar a qualquer momento clicando no botão de cancelamento de subscrição. Por favor, reveja a nossa política de privacidade para mais informações.",
+    "pms": "PMS",
+    "insertPMS": "Insira o PMS",
+    "phoneNumber": "Número de Telefone"
+  },
+  "businessEmailRequired": "Email comercial obrigatório",
+  "insertBusinessEmail": "Insira o Email Comercial",
+  "pleaseSelect": "Por favor selecione",
+  "countryRequired": "País obrigatório",
+  "preferredLanguageRequired": "Idioma preferido obrigatório",
+  "insertNumberOfRooms": "Insira o número de quartos",
+  "numberOfRoomsRequired": "Número de quartos obrigatório",
+  "events": {
+    "exploreOurUpcomingAndPastEvents": "Explore os nossos próximos e passados eventos",
+    "seeAll": "Ver todos",
+    "upcomingEvents": "Próximos Eventos",
+    "upComingEventTitle_1": "Série de Workshops Revolucionar a Hospitalidade",
+    "eventTitle_1": "Cimeira ProfitBoost",
+    "eventDescription_1": "Junte-se à cimeira exclusiva da Revenue Master dedicada a desbloquear estratégias para maximizar os lucros dos hotéis através da gestão de receitas alimentada por IA. Explore precificação dinâmica, previsão de demanda e experiências personalizadas para hóspedes.",
+    "pastEvents": "Eventos Passados",
+    "pastEventCategory_1": "Evento Passado",
+    "upComingEventCategory_1": "Próximo Evento",
+    "eventTopic_1": "Discussões em Painel",
+    "eventTopic_2": "Palestras de Especialistas",
+    "eventTopic_3": "Workshops Interactivos",
+    "eventTopic_4": "Oportunidades de Networking",
+    "eventDetails_1": "Descubra um conjunto de estratégias, insights e conexões desenhadas para catapultar o sucesso do seu negócio. Mergulhe nas últimas tendências e abordagens transformadoras para amplificar os lucros e sustentar o crescimento."
+  },
+  "eventCard": {
+    "viewEvent": "Ver Evento"
+  },
+  "searchHere": "Pesquisar aqui",
+  "eventDetail": {
+    "theDetails": "Os Detalhes",
+    "weWillCover": "Vamos Cobrir",
+    "signUp": "Inscreva-se",
+    "speakers": "Oradores",
+    "reserveYourSpotToday": "Reserve <span class=\"font-bold text-primary-1000\">o seu Lugar Hoje!</span>",
+    "secureYourSpotThroughTheRevenueMasterWebsite": "Garanta o seu lugar através do site da Revenue Master.",
+    "signIn": "Iniciar Sessão"
+  },
+  "hotelRevenueCalculatorPage": "Receita de Hotel Calc.",
+  "hotelRevenueCalculatorDescription": "Aumente a sua receita: experimente a precisão baseada em IA com a nossa calculadora de receitas no Revenue Master. \nMaximize os lucros sem esforço.",
+  "previous": "Anterior",
+  "next": "Próximo",
+  "pleaseSelectAnOption": "Por favor selecione uma opção.",
+  "hotel_calc": {
+    "WhatTypeOfCompanyDoYouWorkFor": "Em que tipo de empresa trabalha?",
+    "BrandedPartOfChain": "Parte de uma cadeia",
+    "cityCenter": "Centro da Cidade",
+    "resort": "Resort",
+    "extendedStay": "Estadia Prolongada",
+    "hostel": "Hostel",
+    "bedBreakfast": "Alojamento e Pequeno-almoço",
+    "servicedApartments": "Apartamentos com Serviços",
+    "motel": "Motel",
+    "boutique": "Boutique",
+    "of": "de",
+    "whereIsYourHotelLocated": "Onde está localizado o seu hotel?",
+    "location": "Localização",
+    "insertLocation": "Insira a localização",
+    "whatIsTheStartRatingOfYourHotel": "Qual é a classificação por estrelas do seu hotel?",
+    "whatIsTheTotalNumberOfRoomsInYourHotel": "Qual é o número total de quartos do seu hotel?",
+    "howMuchOfYourHotelBusinessComesFromGroups": "Que percentagem do negócio do seu hotel vem de grupos?",
+    "whatPMSAreYouUsing": "Qual PMS está a usar?",
+    "areYouUsingAnRMSToday": "Está a utilizar um RMS atualmente?",
+    "areYouConsideringInvestingInARMS": "Está a considerar investir num RMS?",
+    "pleaseFillInTheLocation": "Por favor preencha a localização.",
+    "2stars": "2 - estrelas",
+    "3stars": "3 - estrelas",
+    "4stars": "4 - estrelas",
+    "5stars": "5 - estrelas",
+    "lessThan50Rooms": "Menos de 50 quartos",
+    "50To100Rooms": "50 - 100 quartos",
+    "101To300Rooms": "101 - 300 quartos",
+    "301To600Rooms": "301 - 600 quartos",
+    "601To900Rooms": "601 - 900 quartos",
+    "901To1300Rooms": "901 - 1300 quartos",
+    "1301To1600Rooms": "1301 - 1600 quartos",
+    "moreThan1600Rooms": "Mais de 1600 quartos",
+    "lessThan10": "Menos de 10%",
+    "10To20": "10 - 20 %",
+    "20To40": "20 - 40 %",
+    "40To60": "40 - 60 %",
+    "60To80": "60 - 80 %",
+    "80To100": "80 - 100%",
+    "apaleo": "Apaleo",
+    "cloudbeds": "CloudBeds",
+    "hotsoft": "Hotsoft",
+    "opera": "Opera",
+    "rmsCloud": "RMS Cloud",
+    "clock": "Clock",
+    "hotelTime": "Hotel Time",
+    "mews": "Mews",
+    "protel": "Protel",
+    "other": "Outro",
+    "yes": "Sim",
+    "no": "Não",
+    "yesWithin3Months": "Sim, dentro de 3 meses",
+    "yesWithin3To6Months": "Sim, dentro de 3 - 6 meses",
+    "yesWithin6To12Months": "Sim, dentro de 6 - 12 meses",
+    "hotelRevenueCalculator": "Calculadora de Receita de Hotel",
+    "hotelRevenueCalculatorDescription": "Optimize a receita do seu hotel com a nossa abrangente Calculadora de Receita de Hotel com IA. Preveja e aumente a rentabilidade com precisão através de insights estratégicos adaptados ao seu negócio.",
+    "hotelRevenueCalculatorKeywords": "Calculadora de Receita de Hotel, gestão de receitas com IA, optimização de lucros de hotéis, previsão de receitas para hotéis, insights de negócios hoteleiros, precificação estratégica para hotéis, soluções de receitas para hospitalidade, ferramentas de gestão de hotéis, estratégias de crescimento de receitas, melhoria da rentabilidade do hotel"
+  },
+  "contactDetails": {
+    "description": "Submeta os seus dados de contacto e enviaremos por email os resultados do potencial de receita do seu hotel!",
+    "companyNameRequired": "O nome da empresa é obrigatório",
+    "companyName": "Nome da empresa",
+    "insertCompanyName": "Insira o nome da empresa"
+  }
+}

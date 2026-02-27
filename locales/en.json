@@ -1,0 +1,598 @@
+{
+  "allRightsReserved": "©2024 Revenue Master - ALL RIGHTS RESERVED",
+  "english": "English",
+  "portuguese": "Portuguese",
+  "home": {
+    "intro": "<span class='text-primary-1000 font-semibold'>Price Smarter,</span> Grow Faster<br/>Revenue Management by <span class='text-primary-1000 font-semibold'>AI Masters</span>",
+    "subIntro": "At Revenue Master, we empower businesses to maximize their profitability through cutting-edge revenue management software.",
+    "scheduleDemo": "Schedule a Demo",
+    "companiesThatTrustUs": "Companies that trust us",
+    "keyFeatures": "Key Features",
+    "keyTitle": "Unlock your <span class='text-primary-1000 font-semibold'>Revenue Potential</span> with <span class='text-primary-1000 font-semibold'>AI-Powered</span> solutions",
+    "keyDescription": "At Revenue Master, we are proud to introduce our cutting-edge revenue management software solutions designed to empower business and maximize their profitability. With our innovative AI-Powered technology, we bring a new era of intelligent revenue  optimization to industries worldwide.",
+    "keyFeature1": {
+      "title": "Unleash your Revenue Potential",
+      "description": "Our AI-powered solutions provide data-driven  insights and strategic recommendations,  revolutionizing the way youoptimize your pricing strategies. Maximize profits, streamline operations, and make data-backed decisions with ease. Our  software empowers you to achieve sustainable  growth and navigate the evolving landscape  of your industry."
+    },
+    "keyFeature2": {
+      "title": "Customized Strategies for Success",
+      "description": "At Revenue Master, we believe that data-driven decision-making is the key to success in today's  fast-paced business environment. Our software is  designed to provide businesses with accurate and timely data, enabling them to make informed decisions that lead to better revenue outcomes."
+    },
+    "keyFeature3": {
+      "title": "360° Business Insights",
+      "description": "Gain a comprehensive view of your business with  our powerful reporting capabilities. Revenue Master  integrates seamlessly with your property  management system (PMS) and provides real-time  data from all your outlets. Monitor performance,  track revenue, and stay on top of your financials  with our intuitive live P&L feature."
+    },
+    "keyFeature4": {
+      "title": "Real-Time Decision-Making",
+      "description": "Gone are the days of guesswork. With Revenue  Master, you can make smart decisions on the fly.  Our software offers real-time displacement options, allowing you to adapt and adjust your pricing  strategies instantly. Gain a competitive edge by  staying agile and responsive to market dynamics."
+    },
+    "solutions": {
+      "description": "Discover Revenue Master’s <span class=\"text-primary-1000 font-semibold\"> Powerful Solutions</span>",
+      "explore": "Explore",
+      "title": "Solutions"
+    },
+    "solution1": {
+      "title": "Advanced AI Algorithms",
+      "description": "Leverage the power of artificial  intelligence to gain valuable insights  into market trends, customer  behavior, and real-time data"
+    },
+    "solution2": {
+      "title": "Personalized Pricing Strategies",
+      "description": "Tailored to your business's unique needs, our software creates customized pricing strategies that drive revenue growth and maximize profitability."
+    },
+    "solution3": {
+      "title": "Real-Time  Decision-Making",
+      "description": "Stay agile and responsive with our real-time displacement options, allowing you to adapt pricing strategies quickly."
+    },
+    "solution4": {
+      "title": "Comprehensive Business Insights",
+      "description": "Gain a 360° view of your business with our integrated reporting capabilities, providing real-time data from all outlets and a live P&L."
+    },
+    "solution5": {
+      "title": "Future  Predictions",
+      "description": "Unlock the potential of machine learning with Revenue Master's advanced capabilities, which derive insights from past pricing decisions and customer behavior, enabling accurate predictions of future sales and revenue trends."
+    },
+    "solution6": {
+      "title": "Real-Time  Insights",
+      "description": "Elevate your business with customizable dashboards and real-time reports, offering a comprehensive view of your revenue performance. These tools empower you to identify opportunities for improvement, ensuring proactive decision-making swiftly. ​"
+    },
+    "solution7": {
+      "title": "Enhanced Workflow Efficiency",
+      "description": "Leverage the power of artificial intelligence gain valuable  insights into market trends, customer behavior and  real-time data."
+    },
+    "aboutUs": {
+      "title": "About us",
+      "subTitle": "<p>Know more</p><p class='text-primary-1000 font-semibold'> About us</p>",
+      "description": "Our team comprises a diverse group of industry  experts, data scientists, and software engineers  dedicated torevolutionizing revenue management.  We've come together to create an AI-powered solution  that maximizes profitability for our clients. Our team's  extensive experience, commitment to excellence, and  unwavering dedication to customer success drive the  development and success of Revenue Master.",
+      "knowMore": "Know more"
+    },
+    "reviews": {
+      "title": "Our clients reviews",
+      "subTitle": "Insightful <span class='text-primary-1000 font-semibold'> Customers  Reviews</span>",
+      "name1": "Sarah Johnson",
+      "shortDescription1": "CFO at Tech Innovations Inc",
+      "description1": "“Our experience with Revenue Master has been nothing short of exceptional. The revenue management tools provided have significantly streamlined our financial processes. As a CFO, the insights gained have been invaluable in making strategic decisions. Highly recommended!”",
+      "name2": "Michael Rodriguez",
+      "shortDescription2": "Director of Finance at Global Solutions Ltd",
+      "description2": "\"I've tried several revenue management platforms,  and Revenue Master stands out as a game-changer. The user-friendly interface and robust analytics  have empowered our finance team. Our revenue  tracking has never been more accurate and  efficient.\"",
+      "name3": "Emily Thompson",
+      "shortDescription3": "CEO of Creative Ventures Agency",
+      "description3": "\"Revenue Master has revolutionized the way we  handle revenue at Creative Ventures. The  customization options and real-time reporting have given us a competitive edge. Kudos to the team for creating a platform that truly understands the  needs of businesses.\"",
+      "name4": "David Chen",
+      "shortDescription4": "Financial Analyst at Stellar Services Corp",
+      "description4": "\"I've been using Revenue Master for over a year now, and it has exceeded my expectations. The  forecasting features have been instrumental in helping our company stay ahead of market trends. A must-have tool for any financial analyst.\"",
+      "name5": "Lisa Patel",
+      "shortDescription5": "VP of Operations at Dynamic Tech Solutions",
+      "description5": "\"Implementing Revenue Master was a game- changer for our operations. The collaborative  features have improved communication across  departments, and the real-time data insights have  empowered us to optimize our revenue streams  effectively. A fantastic tool for business growth.\"",
+      "name6": "James Miller",
+      "shortDescription6": "Development Manager at Tech Innovations",
+      "description6": "\"I can't speak highly enough about the impact  Revenue Master has had on our business. As a  Development Manager, having access to  accurate revenue projections and market trends is  crucial\""
+    },
+    "joinTheRevenueMasterCommunity": "Join the Revenue Master Community!",
+    "masterCommunityDesc": "Take the leap into the future of revenue management. Schedule a personalized demo today and unlock your business's revenue potential with Revenue Master.",
+    "joinOurNewsletter": "Join our Newsletter",
+    "blog": {
+      "title": "Latest Blog Posts",
+      "readAllBlogPosts": "Read All Blog Posts",
+      "readMore": "Read more"
+    },
+    "blogPost1": {
+      "title": "Predictive Prowess: How AI  Revolutionizes Hotel  RevenueManagement  through Predictive  Analytics",
+      "description": "Anticipating Demand, Maximizing Bookings, and Enhancing Profits with AI-Driven Predictive Insights."
+    },
+    "blogPost2": {
+      "title": "The Smart Path to  Profitability: Integrating  AI into Your Revenue  Management Toolbox",
+      "description": "Practical Tips and Strategies for  Implementing AI Solutions to Boost  Revenue and Stay Ahead in  Today's Competitive Business  Environment. "
+    },
+    "blogPost3": {
+      "title": "Checking In: Navigating the  Future of Hotel Revenue  Management with  AI - Industry Trends Explored",
+      "description": "Insights into Emerging  Technologies, Strategic Shifts,  and the Next Wave of Innovation  in Hospitality Revenue."
+    }
+  },
+  "company": "Company",
+  "newsletter": "Newsletter",
+  "ourPartners": "Our Partners",
+  "resources": "Resources",
+  "blog": "Blog",
+  "faq": "Faq",
+  "demo": "Demo",
+  "followUs": "Follow us",
+  "privacyPolicy": "Privacy Policy",
+  "termsConditions": "Terms Conditions",
+  "cookiePolicy": "Cookie Policy",
+  "unleashYourRevenuePotencial": "Price Smarter, Grow Faster.",
+  "language": "Language",
+  "subscribeToOurNewsletter": "Subscribe to our newsletter",
+  "submit": "Submit",
+  "login": "Login",
+  "scheduleADemo": "Schedule a demo",
+  "SEO": {
+    "defaultDescription": "Revenue Master is a platform that helps you to manage your revenue and grow your business.",
+    "defaultKeywords": "revenue, business, management, grow, profit, strategy, expansion, marketing, development, innovation, leadership, efficiency, productivity, optimization, investment, operations, analysis, financial, performance, sales, customer, solutions, planning, competitive, market, success, opportunity, branding, sustainability, automation, technology, growth, profitability, entrepreneurship, commerce, scaling, networking, improvement, revenue streams, cost reduction, value creation, profit margin, financial health, market share, ROI (Return on Investment), strategic planning, business intelligence, customer retention, expansion strategy, revenue optimization, business transformation, operational excellence",
+    "defaultTitle": "Home page",
+    "companyDescription": "Company page description",
+    "resourcesDescription": "Resources page description",
+    "solutionsDescription": "Discover our comprehensive solutions designed to unlock your revenue potential. Explore our features and benefits, trusted by leading partners. Schedule a demo today and utilize our revenue calculator to maximize your business growth.",
+    "productTitle": "Product",
+    "productKeywords": "Business analytics tools, AI-driven pricing, Performance dashboards, Market insights, Business forecasting, Revenue management solutions, Data-driven decision making, Small business analytics, Advanced business strategies, Enterprise data solutions",
+    "productDescription": "Our Business Plan offers essential tools including comprehensive Reporting & Performance Dashboards, ideal for small businesses seeking foundational analytics and insights to drive growth. Upgrade to the Smart Plan for AI-driven Pricing and Optimization Level features, alongside advanced Reporting & Performance Dashboards, perfect for businesses aiming to enhance their data-driven decision-making. The Advanced Plan includes Market Insights, Forecasting, and Decision support, in addition to all features of the Smart Plan, designed for businesses ready to take their strategy to the next level with in-depth analytics. The Master Plan offers the full suite of our powerful tools, including Revenue Management, ideal for enterprises looking to maximize revenue and operational efficiency with advanced data solutions.",
+    "solutionsTitle": "Solutions",
+    "solutionsKeywords": "solutions, revenue potential, features, benefits, trusted partners, schedule a demo, revenue calculator",
+    "aboutUsTitle": "About us",
+    "aboutUsDescription": "Learn about our company's core values, mission, and brand promise. Discover why we are a trusted leader in the industry, committed to revolutionizing the horizon. Explore our unique approach and see why our values make us stand out.",
+    "aboutUsKeywords": "about us, core values, mission, brand promise, trusted leader, unique approach",
+    "contactUsTitle": "Contact us",
+    "contactUsDescription": "Get in touch with Revenue Master to explore our solutions and connect with our team. Discover career opportunities, follow us on social media, and join the Revenue Master community to maximize your revenue potential.",
+    "contactUsKeywords": "Contact Revenue Master, Revenue Master team, Revenue Master career, connect with Revenue Master, Revenue Master community, follow Revenue Master, Revenue Master solutions, maximize revenue potential",
+    "careerTitle": "Career",
+    "careerDescription": "Explore exciting career opportunities at Revenue Master. Join our innovative team and play a vital role in shaping the future of revenue management. Discover open positions in various departments including engineering, design, marketing, and sales. Apply now and grow your career with us!",
+    "careerKeywords": "Revenue Master careers, job opportunities, career opportunities, revenue management jobs, engineering jobs, design jobs, marketing jobs, sales jobs, join our team, innovative company, apply now, career growth, tech jobs, open positions, job openings",
+    "careerDetailKeywords": "Revenue Master job details, career at Revenue Master, job responsibilities, job requirements, job benefits, open position details, apply for job, revenue management career, job location, career opportunities, innovative company jobs, join our team, job application, detailed job description, revenue management jobs, apply now, career growth, job vacancies, tech job details, engineering job details, design job details, marketing job details, sales job details",
+    "blogTitle": "Blog",
+    "blogDescription": "Discover the latest insights and trends in revenue management, artificial intelligence, predictive analytics, and industry trends on the Revenue Master blog. Stay updated with expert articles and join the conversation on optimizing your business strategies. Explore our recent blog posts and find valuable resources tailored to your interests.",
+    "blogKeywords": "Revenue Master blog, revenue management insights, artificial intelligence articles, predictive analytics blog, industry trends, business optimization, expert articles, recent blog posts, business strategies, marketing trends, AI in business, data analytics, blog resources, business insights, read more, latest posts",
+    "blogDetailKeywords": "Revenue Master blog detail, revenue management blog, AI in revenue management, blog post details, business optimization blog, marketing insights, predictive analytics blog, blog author, recent blog posts, read more, business strategy articles, revenue management insights, data analytics blog, expert opinions, industry trends, blog categories, AI technology in business, SEO for blog posts, read all blog posts",
+    "scheduleDemoTitle": "Schedule a demo",
+    "scheduleDemoDescription": "Discover how RevenueMaster can revolutionize your business with our comprehensive scheduling demo. Learn about the key features, including efficient room management and language preferences. Sign up now to experience a streamlined process tailored to your needs. Get in touch with us to schedule your demo and transform your business operations today!",
+    "scheduleDemoKeywords": "RevenueMaster, business scheduling demo, room management, language preferences, business transformation, efficient scheduling, demo sign-up, streamline business operations, scheduling features, business revolution",
+    "eventsTitle": "Events",
+    "eventsDescription": "This page provides detailed information about upcoming and past events, including dates, descriptions, and categories. Discover our featured events, upcoming events, and post events with detailed insights. Explore and stay updated with our comprehensive event listings.",
+    "eventsKeywords": "events, upcoming events, past events, event details, event descriptions, event dates, event categories, featured events, event listings, event updates"
+  },
+  "product": {
+    "title": "Find the perfect fit for your business needs",
+    "subTitle": "Choose the best plan tailored for your needs:",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "montlyBasis": "Montly basis",
+    "yearlyBasis": "Yearly basis - 20%",
+    "BUSINESS": "BUSINESS",
+    "BI": "BI",
+    "rateShopperAPI": "Rate Shopper API",
+    "pickup": "Pickup",
+    "OTB": "OTB",
+    "B": {
+      "IRateShopper": "B.I + Rate Shopper",
+      "I_RateShopperAPI": "B.I + Rate Shopper API"
+    },
+    "perRoom": "/per room",
+    "KeyFeatures": "Key Features:",
+    "bookADemo": "Book A Demo →",
+    "businessSmartPricing": "Business + Smart Pricing",
+    "SMART": "SMART",
+    "smartPricing": "Smart Pricing",
+    "marketInsights": "Market Insights",
+    "segmentation": "Segmentation",
+    "ADVANCED": "ADVANCED",
+    "MASTER": "MASTER",
+    "allInclusive": "All Inclusive",
+    "masterDescription": "Our certified revenue masters  will take care of your pricing  andrevenue strategy. you’ll  never need to worry about  room pricing or revenue  optimization again.",
+    "benefit1": {
+      "title": "Free Onboarding",
+      "description": "Explore our pricing plans with a hassle-free, free onboarding process. No hidden charges, just a quick start to find the right plan for you."
+    },
+    "benefit2": {
+      "title": "No Hidden Cost",
+      "description": "With us, what you see is what you get. Our pricing is transparent, and there are no hidden costs. Join now for a straightforward and worry-free experience."
+    },
+    "benefit3": {
+      "title": "Free Setup",
+      "description": "Experience a cost-free setup when you choose our pricing page. It's quick, simple, and expertly guided. Join us today!"
+    },
+    "benefit4": {
+      "title": "Cancel Anytime",
+      "description": "With our pricing page, you have the freedom to cancel anytime. There are no long-term commitments or hidden fees. It's your choice, hassle-free. Join us today!"
+    },
+    "ourPlans": "See how our plans compare",
+    "table": {
+      "row1": "Reporting & Performance Dashboards",
+      "row2": "Cloud Based",
+      "row3": "Mobile Friendly",
+      "row4": "Customizable comprehensive visualization",
+      "row5": "Multi Property",
+      "row6": "Optimization Level",
+      "row7": "Pricing (AI)",
+      "row8": "Virtual RM Assistant",
+      "row9": "Group Pricing",
+      "row10": "Forecast",
+      "row11": "Market Insights",
+      "col1": "PRODUCT INCLUSIONS",
+      "col2": "BUSINESS",
+      "col3": "SMART",
+      "col4": "ADVANCED"
+    }
+  },
+  "productName": "Product",
+  "solutions": {
+    "title": "SOLUTIONS",
+    "subTitle": "The Big Leap:<p class=\"text-primary-1000 font-semibold\"> Applying Decision Intelligence</p>",
+    "description": "Decision intelligence is a practical approach that   improves organizational decision-making. It  models decisions as processes and uses intelligence,  analytics, and AI to inform and refine them. This  method supports and enhances human decision-  making and has the potential for automation through augmented analytics and simulations.",
+    "scheduleDemo": "Schedule a Demo",
+    "revenueCalculator": "Revenue Calculator",
+    "feature_1": {
+      "title": "Real-Time Decision-Making",
+      "description": "Adapt and adjust your pricing strategies instantly with our real-time displacement options, ensuring you stay competitive in a dynamic market."
+    },
+    "feature_2": {
+      "description": "Leverage advanced AI algorithms to  analyze market trends, customer  behavior, and real-time data, enabling  you to make informed pricing decisions.",
+      "title": "Pricing Optimization"
+    },
+    "feature_3": {
+      "title": "Personalized Strategies",
+      "description": "Our software creates customized pricing strategies that align with your business objectives, target customer segments, and online channels."
+    },
+    "feature_4": {
+      "title": "Comprehensive Insights",
+      "description": "Gain a 360° view of your business with  our integrated reporting capabilities,  providing real-time data from all outlets  and a live P&L."
+    },
+    "benefit_1": {
+      "title": "A Revenue  Optimized Tool",
+      "description": "With an algorithm to reduce 60% of the time in human analysis & decision-making to 5%."
+    },
+    "benefit_2": {
+      "title": "Marketing at Scale",
+      "description": "Empowering businesses to reach the right audience efficiently with scalable, data-driven marketing solutions tailored to boost revenue and engagement."
+    },
+    "benefit_3": {
+      "title": "Team of  Specialists",
+      "description": "Allocated to help businesses grow  online."
+    },
+    "UNLEASHYOURREVENUEPOTENTIAL": "UNLEASH YOUR REVENUE POTENTIAL",
+    "unlockYourRevenuePotential": "Unlock your <span class=\"text-primary-1000 font-semibold\">Revenue Potential</span> with <span class=\"text-primary-1000 font-semibold\">AI-Powered</span> solutions"
+  },
+  "solutionsName": "Solutions",
+  "aboutUs": {
+    "title": "About Us",
+    "subTitle": "Revolutionizing:<span class=\"text-primary-1000 font-semibold\"> Revenue Management</span> with AI.",
+    "description": "At Revenue Master, we believe that intelligent  revenue optimization is the key to success in  today's competitive market. Our advanced AI  algorithms and cutting-edge software solutions  empower businesses to make data-driven decisions  and maximize their profitability.",
+    "keyDescription1": "At Revenue Master, our mission is to empower businesses across the hospitality industry to unlock their full revenue potential. We achieve this by providing innovative, AI-powered revenue management software and expert guidance.",
+    "keyDescription2": "Our commitment is to help businesses optimize their pricing strategies, increase profitability, and stay ahead in the ever-evolving market, driving success for our clients and delivering measurable results.",
+    "brandPrimise": "BRAND PROMISE",
+    "revolutionHorizon": "<span class=\"text-white\">The<span class=\"text-primary-1000 font-semibold\"> Revolution</span> is on the <span class=\"text-primary-1000 font-semibold\">Horizon</span></span>",
+    "coreValues": "CORE VALUES",
+    "whyChooseUs": "Why <span class=\"text-primary-1000 font-semibold\">Choose Us?</span>",
+    "coreValues1": {
+      "title": "Innovation",
+      "description": "We embrace continuous innovation,  harnessing the latest advancements in  AI and machine learning to deliver  cutting-edge solutions."
+    },
+    "coreValues2": {
+      "title": "Customer - Centricity",
+      "description": "We prioritize the success of our clients,  listening to their needs and delivering  personalized solutions that drive results."
+    },
+    "coreValues3": {
+      "title": "Expertise",
+      "description": "We are dedicated to becoming industry  experts, sharing our knowledge and  insights to help businesses thrive."
+    },
+    "coreValues4": {
+      "title": "Integrity",
+      "description": "We uphold the highest standards of  integrity in our relationships with clients, partners, and team members."
+    },
+    "coreValues5": {
+      "title": "Flexibility",
+      "description": "We understand that every business is  unique. Our software is flexible and  customizable, tailored to meet the  diverse needs of our clients."
+    },
+    "coreValues6": {
+      "title": "Data-Driven",
+      "description": "We make decisions based on data and  analytics, ensuring that our clients have the insights needed to succeed."
+    },
+    "coreValues7": {
+      "title": "Collaboration",
+      "description": "We believe in the power of collaboration,  both within our team and with our  clients, to achieve mutual success."
+    },
+    "coreValues8": {
+      "title": "Results-Oriented",
+      "description": "Our focus is on delivering tangible  results, helping businesses achieve  revenue growth and a competitive edge  in their industries."
+    }
+  },
+  "aboutUsTitle": "About us",
+  "contactUs": {
+    "connectRevenueMaster": "Connect with us at Revenue Master",
+    "description": "We’re here to help and eager to hear from you! Reach out to us through any following channels:",
+    "contactUs1": {
+      "title": "Customer Support",
+      "description": "Questions about our AI-driven  revenue solutions or need assistance? ",
+      "buttonLabel": "Email us"
+    },
+    "contactUs2": {
+      "title": "Sales & Partnership",
+      "description": "Interested in exploring how our AI strategies can boost your revenue? Contact our sales team. ",
+      "buttonLabel": "Contact us"
+    },
+    "contactUs3": {
+      "description": "For general information or any other queries",
+      "title": "General Inquiries",
+      "buttonLabel": "Contact us"
+    },
+    "contactUs4": {
+      "title": "Visit Us",
+      "description": "Stop by our office during business hours. We'd love to discuss how our AI solutions can benefit your business.",
+      "buttonLabel": "Our Address"
+    },
+    "connectWithUs": "CONNECT WITH US",
+    "followUs": "Follow Us on <span class=\"text-primary-1000 font-semibold\">Social Media</span>",
+    "checkPositions": "Check out our positions.",
+    "interestedCareerRevenueMaster": "Interested in a career at <span class=\"text-primary-1000 font-semibold\">Revenue Master?</span>",
+    "joinUs": "Join us"
+  },
+  "contactUsPage": "Contact us",
+  "career": {
+    "title": "CAREER",
+    "subTitle": "Join our team  <p class=\"font-semibold text-primary-1000\">of Masters</p>",
+    "description": "Discover exciting career opportunities at Revenue  Master, where innovation meets hospitality. Join our dynamic team and play a vital role in shaping the future of hotel revenue management. Explore diverse roles that cater to your skills, whether you're  passionate about technology, data analytics, or  customer experience. Fuel your career growth with us and be a part of revolutionizing the way hotels  optimize revenue. Explore your potential at Revenue Master today.",
+    "openPositions": "Open positions",
+    "locations": "Locations",
+    "departments": "All departments",
+    "viewAllPositions": "See All Positions",
+    "slug": {
+      "allPositions": "<   All positions",
+      "applyForThisPosition": "Apply for this position"
+    },
+    "openPosition_1": {
+      "type": "Revenue Management",
+      "title": "Pricing Optimization Specialist",
+      "description": "Discover exciting career opportunities at Revenue Master, where innovation meets hospitality.  Join our dynamic team and play a vital role in shaping the future of hotel revenue management. Explore diverse roles that cater toyour skills, whether you're passionate about technology, data  analytics, or customer experience. Fuel your career growth with us and be a part of  revolutionizing the way hotels optimize revenue. Explore your  potential at Revenue Master  today.",
+      "location": "Porto, Portugal",
+      "area": {
+        "description": "In the heart of our Revenue Management team, you will contribute to the development and  execution of advanced pricing strategies. Collaborating with cross-functional teams, you'll  harness the power of artificial intelligence to maximize profitability and ensure our clients  success in the competitive hospitality industry."
+      },
+      "responsibilities_1": "Analyze market trends, competitive landscapes, and customer behavior to inform pricing decisions.",
+      "responsibilities_2": "Utilize AI-driven algorithms to optimize pricing structures, responding to real-time  demand fluctuations.",
+      "responsibilities_3": "Collaborate with the technology team to refine and enhance pricing models for continuous improvement.",
+      "responsibilities_4": "Conduct regular performance assessments and provide actionable insights to drive  revenue growth.",
+      "responsibilities_5": "Stay abreast of industry trends and advancements in pricing  optimization and revenue management.",
+      "requirements_1": "Bachelor’s degree in Business, Economics, or a related field.",
+      "requirements_2": "Proven experience in pricing optimization, preferably in the hospitality or technology sectors.",
+      "requirements_3": "Familiarity with AI tools and the ability to interpret data- driven insights.",
+      "requirements_4": "Strong analytical and problem-solving skills.",
+      "requirements_5": "Excellent communication and collaboration abilities.",
+      "benefits_1": "Competitive salary commensurate with experience.",
+      "benefits_2": "Health and wellness programs to support a balanced lifestyle.",
+      "benefits_3": "Professional development opportunities to enhance your skills.",
+      "benefits_4": "Collaborative and inclusive work environment.",
+      "benefits_5": "Opportunity to shape the future of AI-driven Revenue Management.",
+      "slug": "pricing-optimization-specialist"
+    },
+    "openPosition_2": {
+      "type": "Analytics and Data Science",
+      "title": "Data Analyst ",
+      "slug": "data-analyst"
+    },
+    "openPosition_3": {
+      "type": "Technology",
+      "title": "Pricing Algorithm Developer",
+      "slug": "pricing-algorithm-developer"
+    },
+    "openPosition_4": {
+      "type": "Customer Service",
+      "title": "Customer Relationship Manager",
+      "slug": "customer-relationship-manager"
+    },
+    "openPosition_5": {
+      "type": "Research",
+      "title": "Market Intelligence Researcher",
+      "slug": "market-intelligence-researcher"
+    },
+    "openPosition_6": {
+      "type": "Product Development",
+      "title": "AI Product Manager",
+      "slug": "AI-product-manager"
+    },
+    "openPosition_7": {
+      "type": "Marketing",
+      "title": "Digital Marketing Specialist",
+      "slug": "digital-marketing-specialist"
+    },
+    "openPosition_8": {
+      "type": "IT Administration",
+      "title": "Hospitality AI Systems Adm",
+      "slug": "hospitality-AI-systems-adm"
+    },
+    "detailPage": {
+      "responsibilities": "Responsibilities:",
+      "requirements": "Requirements:",
+      "benefits": "Benefits:"
+    }
+  },
+  "dropdown": {
+    "selectOptions": "Select options",
+    "selectAnOption": "Select an option"
+  },
+  "careerPage": "Career",
+  "blogPage": {
+    "discoverMoreOurBlogHub": "Discover More: Our Blog Hub",
+    "category1": "Artificial Intelligence",
+    "title1": "Elevating Profits: Unleashing the  Power of AI in Hotel Revenue Management",
+    "description1": "Our software creates customized pricing strategies  that align with your business objectives, target  customer segments,and online channels.",
+    "category2": "Revenue Management",
+    "category3": "Predictive Analytics",
+    "category4": "Industry Trends",
+    "all": "All",
+    "recentPosts": "Recent Posts",
+    "seeAll": "See all",
+    "slug": {
+      "allPosts": "< All posts"
+    },
+    "searchResults": "Search results",
+    "noSearchResults": "No search results found"
+  },
+  "close": "Close",
+  "firstName": "First name",
+  "lastName": "Last name",
+  "phoneNumber": "Phone Number",
+  "email": "Email",
+  "linkedinProfileURL": "Linkedin Profile URL",
+  "personalWebsite": "Personal Website",
+  "insertFirstName": "Insert First name",
+  "insertLastName": "Insert Last name",
+  "insertPhoneNumber": "Insert Phone number",
+  "insertEmail": "Insert email",
+  "insertLinkedinProfileURL": "Insert Linkedin Profile URL",
+  "insertPersonalWebsite": "Insert Personal Website",
+  "personalNote": "Personal Note ",
+  "insertPersonalNote": "Insert Personal Note",
+  "resume": "Resume",
+  "attachResume": "Attach Resume",
+  "coverLetter": "Cover Letter",
+  "attachCoverLetter": "Attach Cover Letter",
+  "attachPortfolio": "Attach Portfolio",
+  "portfolio": "Portfolio",
+  "pleaseSelectAValidPDFFile": "Please select a valid PDF file",
+  "remove": "Remover",
+  "firstNameRequired": "First name required",
+  "lastNameRequired": "Last name required",
+  "phoneNumberRequired": "Phone number required",
+  "emailRequired": "Email required",
+  "invalidEmail": "Invalid email",
+  "resumeRequired": "Resume required",
+  "aboutUsDescription": "Welcome to Revenue Master — Mastering Hotel  Revenue with AI. Unleash innovation, meet our team, and elevate your hospitality game with intelligent solutions.",
+  "careerDescription": "Career Opportunities: Redefine Hotel Revenue  with AI at Revenue Master. Join us in shaping  the future of hospitality.",
+  "contactUsDescription": "Contact Revenue Master for AI-powered  Hotel Revenue Solutions. Elevate your strategy  with us. Reach out at our social platforms.",
+  "learnMore": "Learn More",
+  "blogDescription": "Unlock AI-Powered Insights: Stay Ahead in Hotel Revenue Management. Explore  our blog at Revenue Master.",
+  "scheduleDemo": "Schedule a demo",
+  "scheduleDemoDescription": "Optimize Your Revenue with Precision: Unleash the Power of AI-driven Revenue Management. Schedule a Demo Today and Experience Smarter Decision-Making in Action!",
+  "eventsPage": "Events",
+  "eventsDescription": "Experience the Power of Our Brand's Impactful  Events: Explore Engaging Conferences,  Workshops, and Experiences Tailored for Revenue Success!",
+  "schedule": {
+    "scheduleYourDemo": "SCHEDULE YOUR DEMO",
+    "subTitle": "Ready to Experience <p class=\"font-semibold text-primary-1000\">Revenue Master?</p>",
+    "feature1": "Learns and does <span class=\"font-bold\">the heavy lifting for you.</span>",
+    "feature2": "<span class=\"font-bold\">Quick to implement, no hassle.</span",
+    "feature3": "Optimize performance with <span class=\"font-bold\">key insights.</span>",
+    "feature4": "Maximize revenue with <span class=\"font-bold\">real-time strategies.</span>",
+    "DiscoverHowRevenueMasterCanRevolutionizeYourBusiness": "Discover how <span class=\"text-primary-1000 font-bold\">Revenue Master</span> can <span class=\"text-primary-1000 font-bold\">Revolutionize</span> your Business",
+    "businessEmail": "Business Email",
+    "country": "Country",
+    "preferredLanguage": "Preferred Language",
+    "numberOfRooms": "Number of rooms",
+    "agree": "I agree for Revenue Master to store and process my personal information submitted. We will send you the  information requested and other relevant content. You can opt out at any time by clicking the Unsubscribe  Button. Please review our privacy policy for more information.",
+    "pms": "PMS",
+    "phoneNumber": "Phone Number",
+    "insertPMS": "Insert PMS"
+  },
+  "businessEmailRequired": "Business email required",
+  "insertBusinessEmail": "Insert Business email",
+  "pleaseSelect": "Please select",
+  "countryRequired": "Country required",
+  "preferredLanguageRequired": "Preferred language required",
+  "insertNumberOfRooms": "Insert number of rooms",
+  "numberOfRoomsRequired": "Number of rooms required",
+  "events": {
+    "exploreOurUpcomingAndPastEvents": "Explore our upcoming and past events",
+    "seeAll": "See all",
+    "upcomingEvents": "Upcoming Events",
+    "upComingEventTitle_1": "Revolutionize Hospitality  Workshop Series",
+    "eventTitle_1": "ProfitBoost Summit",
+    "eventDescription_1": "Join Revenue Master's exclusive summit dedicated to unlocking strategies for maximizing hotel profits  through AI-driven revenue management. Explore  dynamic pricing, demand forecasting, and  personalized guest experiences.",
+    "pastEvents": "Past Events",
+    "pastEventCategory_1": "Past Event",
+    "upComingEventCategory_1": "Upcoming Event",
+    "eventTopic_1": "Panel Discussions",
+    "eventTopic_2": "Expert Keynotes",
+    "eventTopic_3": "Interative Workshops",
+    "eventTopic_4": "Network Opportunities",
+    "eventDetails_1": "Discover a powerhouse of strategies, insights,  and connections designed to catapult your business  success. Dive into the latest trends and  transformative  approaches to amplify profits and sustain growth."
+  },
+  "eventCard": {
+    "viewEvent": "View Event"
+  },
+  "searchHere": "Search here",
+  "eventDetail": {
+    "theDetails": "The Details",
+    "weWillCover": "We will cover",
+    "signUp": "Sign up",
+    "speakers": "Speakers",
+    "reserveYourSpotToday": "Reserve <span class=\"font-bold text-primary-1000\">your Spot Today!</span>",
+    "secureYourSpotThroughTheRevenue MasterWebsite": "Secure your spot through the  Revenue Master Website.",
+    "signIn": "Sign in"
+  },
+  "hotelRevenueCalculatorPage": "Hotel Revenue Calc.",
+  "hotelRevenueCalculatorDescription": "Elevate Your Revenue: Experience AI-driven  precision with our Revenue Calculator at  Revenue Master. Maximize profits  effortlessly.",
+  "previous": "Previous",
+  "next": "Next",
+  "pleaseSelectAnOption": "Please select an option.",
+  "hotel_calc": {
+    "WhatTypeOfCompanyDoYouWorkFor": "What type of company do you work  for?",
+    "BrandedPartOfChain": "Branded part of chain",
+    "cityCenter": "City Center",
+    "resort": "Resort",
+    "extendedStay": "Extended Stay",
+    "hostel": "Hostel",
+    "bedBreakfast": "Bed & Breakfast",
+    "servicedApartments": "Serviced Apartments",
+    "motel": "Motel",
+    "boutique": "Boutique",
+    "of": "of",
+    "whereIsYourHotelLocated": "Where is your Hotel located?",
+    "location": "Location",
+    "insertLocation": "Insert location",
+    "whatIsTheStartRatingOfYourHotel": "What is the start rating of your Hotel?",
+    "whatIsTheTotalNumberOfRoomsInYourHotel": "What is the total number of rooms in your Hotel?",
+    "howMuchOfYourHotelBusinessComesFromGroups": "How much of your hotel business comes from groups?",
+    "whatPMSAreYouUsing": "What PMS are you using?",
+    "areYouUsingAnRMSToday": "Are you using an RMS today?",
+    "areYouConsideringInvestingInARMS": "Are you considering investing in a  RMS?",
+    "pleaseFillInTheLocation": "Please fill in the location.",
+    "2stars": "2 - stars",
+    "3stars": "3 - stars",
+    "4stars": "4 - stars",
+    "5stars": "5 - stars",
+    "lessThan50Rooms": "Less than 50 rooms",
+    "50To100Rooms": "50 - 100 rooms",
+    "101To300Rooms": "101 - 300 rooms",
+    "301To600Rooms": "301 - 600 rooms",
+    "601To900Rooms": "601 - 900 rooms",
+    "901To1300Rooms": "901 - 1300 rooms",
+    "1301To1600Rooms": "1301 - 1600 rooms",
+    "moreThan1600Rooms": "More than 1600",
+    "lessThan10": "Less than 10%",
+    "10To20": "10 - 20 %",
+    "20To40": "20 - 40 %",
+    "40To60": "40 - 60 %",
+    "60To80": "60 - 80 %",
+    "80To100": "80 - 100%",
+    "apaleo": "Apaleo",
+    "cloudbeds": "CloudBeds",
+    "hotsoft": "Hotsoft",
+    "opera": "Opera",
+    "rmsCloud": "RMS Cloud",
+    "clock": "Clock",
+    "hotelTime": "Hotel Time",
+    "mews": "Mews",
+    "protel": "Protel",
+    "other": "Other",
+    "yes": "Yes",
+    "no": "No",
+    "yesWithin3Months": "Yes, within 3 months",
+    "yesWithin3To6Months": "Yes, within 3 - 6 months",
+    "yesWithin6To12Months": "Yes, within 6 - 12 months",
+    "hotelRevenueCalculator": "Hotel Revenue Calculator",
+    "hotelRevenueCalculatorDescription": "Optimize your hotel's revenue with our comprehensive AI-powered Hotel Revenue Calculator. Accurately forecast and enhance profitability through strategic insights tailored to your business.",
+    "hotelRevenueCalculatorKeywords": "\"Hotel Revenue Calculator, AI-powered revenue management, Hotel profit optimization, Revenue forecasting for hotels, Hotel business insights, Strategic pricing for hotels, Hospitality revenue solutions, Hotel management tools, Revenue growth strategies, Hotel profitability enhancement\""
+  },
+  "contactDetails": {
+    "description": "Submit your contact details and we will email you the results of your hotels' revenue potential!",
+    "companyNameRequired": "Company name is required",
+    "companyName": "Company name",
+    "insertCompanyName": "Insert company name"
+  }
+}
