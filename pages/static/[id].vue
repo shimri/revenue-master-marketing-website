@@ -4,8 +4,10 @@ import { documentToHtmlString } from '@contentful/rich-text-html-renderer'
 import { useRuntimeConfig } from '#app'
 import { useI18n } from 'vue-i18n'
 import { ref } from 'vue'
+import { legalPages } from '~/helpers/legal-pages.mjs'
 
 const route = useRoute()
+const legalPage = legalPages[route.params.id] || null
 const config = useRuntimeConfig()
 const { locale } = useI18n()
 
@@ -20,7 +22,15 @@ const normalizeLocale = (userLocale) => {
   return userLocale.startsWith('en') ? 'en' : userLocale.startsWith('pt') ? 'en' : 'en'; // Fallback to 'en'
 };
 
+if (legalPage) {
+  // Legal pages are maintained in code (helpers/legal-pages.mjs), not in Contentful.
+  page.value = { title: legalPage.title, description: '' }
+  richTextHtml.value = legalPage.html
+}
+useHead(() => (page.value.title ? { title: page.value.title } : {}))
+
 const { pending: isLoading, error } = await useAsyncData(async () => {
+  if (legalPage) return null
   try {
     const spaceId = config.public.contentfulSpaceId
     const accessToken = config.public.contentfulAccessToken
@@ -57,7 +67,7 @@ const { pending: isLoading, error } = await useAsyncData(async () => {
       <p>Loading...</p>
     </div> -->
 
-    <div v-if="!isLoading" class="page-content">
+    <div v-if="!isLoading || legalPage" class="page-content" :class="{ 'legal-page': legalPage }">
       <h1 class="page-title">{{ page.title }}</h1>
       <div v-if="richTextHtml" v-html="richTextHtml"></div>
     </div>
@@ -97,5 +107,57 @@ h4 {
 .page-content p {
   line-height: 1.6;
   margin-bottom: 20px;
+}
+.legal-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.legal-page :deep(.legal-updated) {
+  text-align: center;
+  color: #666;
+  margin-top: -20px;
+}
+.legal-page :deep(h2) {
+  font-size: 1.35rem;
+  font-weight: bold;
+  margin: 32px 0 10px;
+}
+.legal-page :deep(p) {
+  margin-bottom: 14px;
+}
+.legal-page :deep(ul) {
+  list-style: disc;
+  padding-left: 1.4em;
+  margin-bottom: 14px;
+}
+.legal-page :deep(li) {
+  margin-bottom: 6px;
+}
+.legal-page :deep(a) {
+  color: inherit;
+  text-decoration: underline;
+}
+.legal-page :deep(.legal-table) {
+  overflow-x: auto;
+  margin-bottom: 18px;
+}
+.legal-page :deep(table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.legal-page :deep(th),
+.legal-page :deep(td) {
+  border: 1px solid #ddd;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.legal-page :deep(th) {
+  background: #f6f6f6;
+  font-weight: 600;
 }
 </style>
