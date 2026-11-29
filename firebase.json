@@ -1,4 +1,5 @@
 {
+  "functions": [{ "source": "functions", "codebase": "marketing", "ignore": ["node_modules", ".git", "*.log", ".secret-*"] }],
   "hosting": {
     "site": "revenuemaster-marketing",
     "public": ".output/public",
@@ -9,6 +10,7 @@
     ],
     "cleanUrls": true,
     "rewrites": [
+      { "source": "/api/demo-requests", "function": { "functionId": "marketingDemoRequest", "region": "europe-west1" } },
       {
         "source": "**",
         "destination": "/404.html"

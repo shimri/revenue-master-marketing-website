@@ -18,7 +18,7 @@
                 <img class="h-3/4" :src="post.image" alt="Blog Image" />
               </div>
               <div class="flex flex-col justify-center gap-5 pb-8 md:pb-0">
-                <h2 class="text-size-6 font-bold text-primary-1000">{{ post.tag }}</h2>
+                <p class="text-size-6 font-bold text-primary-1000 break-words">{{ post.tags.join(' · ') }}</p>
                 <h2 class="text-size-3 font-bold">{{ post.title }}</h2>
                 <p class="text-size-6 text-secondary">{{ post.excerpt }}</p>
                 <AuthorCard :data="post" />
@@ -40,7 +40,7 @@
     <!-- Recent Posts Section -->
     <section v-if="!isSearching && recentPosts.length > 0" class="flex flex-col gap-5">
       <div class="flex justify-between">
-        <h1 class="text-size-2 font-semibold">{{ $t('blogPage.recentPosts') }}</h1>
+        <h2 class="text-size-2 font-semibold">{{ $t('blogPage.recentPosts') }}</h2>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mt-10">
         <PostCard class="cursor-pointer" 
@@ -57,7 +57,7 @@
     <!-- Search Results Section -->
     <section v-if="isSearching" class="flex flex-col gap-5">
       <div class="flex justify-between">
-        <h1 class="text-size-2 font-semibold">{{ $t('blogPage.searchResults') }}</h1>
+        <h2 class="text-size-2 font-semibold">{{ $t('blogPage.searchResults') }}</h2>
       </div>
 
       <!-- No Results Placeholder -->
@@ -78,6 +78,7 @@ import { ref, computed, onMounted, nextTick, watch } from 'vue';
 import axios from 'axios';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
+import { normalizeTags, newestPosts } from '~/helpers/blog-posts.mjs';
 
 const { t } = useI18n();
 const router = useRouter();
@@ -118,7 +119,7 @@ const fetchPosts = async () => {
       return asset ? `https:${asset.fields.file.url}` : null;
     };
 
-    const postsData = items.map(item => {
+    const postsData = newestPosts(items.map(item => {
       const postImageId = item.fields.image?.sys.id;
       const authorImageId = item.fields.authorImage?.sys.id;
 
@@ -127,19 +128,20 @@ const fetchPosts = async () => {
         title: item.fields.title || '', // Fallback if title is missing
         excerpt: item.fields.excerpt || '', // Fallback if excerpt is missing
         description: item.fields.description?.content[0]?.content[0]?.value || '',
-        tag: item.fields.tag || '',
+        tags: normalizeTags(item.fields.tag),
         image: postImageId ? getAssetUrl(postImageId) : null,  // Map post image using helper
         date: new Date(item.fields.postDate).toLocaleDateString(),
+        postDate: item.fields.postDate,
         authorName: item.fields.authorName || '',
         avatar: authorImageId ? getAssetUrl(authorImageId) : null,  // Map author image using helper
       };
-    });
+    }));
 
     // Set posts data
     posts.value = postsData;
 
     // Extract unique tags for tabs
-    const uniqueTags = [...new Set(postsData.map(post => post.tag))];
+    const uniqueTags = [...new Set(postsData.flatMap(post => post.tags))];
     tabs.value = [{ name: 'all', label: t('blogPage.all') }, ...uniqueTags.map(tag => ({ name: tag, label: tag }))];
   } catch (error) {
     console.error('Error fetching posts:', error);
@@ -162,38 +164,31 @@ const filteredPosts = computed(() => {
   if (activeTab.value === 'all') {
     return posts.value;
   }
-  return posts.value.filter(post => post.tag === activeTab.value);
+  return posts.value.filter(post => post.tags.includes(activeTab.value));
 });
 
 // Latest posts for the swiper based on the active tab
 const swiperPosts = computed(() => {
   if (activeTab.value === 'all') {
     // Show the latest post from each tag for "All" tab
-    const latestPostsByTag = {};
+    const latestPostsByTag = new Map();
     posts.value.forEach(post => {
-      if (!latestPostsByTag[post.tag]) {
-        latestPostsByTag[post.tag] = post;
-      }
+      post.tags.forEach(tag => {
+        if (!latestPostsByTag.has(tag)) latestPostsByTag.set(tag, post);
+      });
     });
-    return Object.values(latestPostsByTag);
+    return [...new Map([...latestPostsByTag.values()].map(post => [post.id, post])).values()];
   }
   return filteredPosts.value.slice(0, 1); // Show only the latest post for selected tab
 });
 
-// Remaining posts for the "Recent Posts" section
-const recentPosts = computed(() => {
-  if (activeTab.value === 'all') {
-    // Return posts not included in swiperPosts for "All" tab
-    const swiperIds = swiperPosts.value.map(post => post.id);
-    return posts.value.filter(post => !swiperIds.includes(post.id));
-  }
-  return filteredPosts.value.slice(1); // Skip the latest post for other tabs
-});
+// Keep the latest posts visible even when they are also featured in the carousel.
+const recentPosts = computed(() => filteredPosts.value);
 
 // Handle search functionality
 const handleSearch = (searchTerm) => {
-  isSearching.value = true;
-  searchQuery.value = searchTerm.toLowerCase();
+  searchQuery.value = searchTerm.trim().toLowerCase();
+  isSearching.value = Boolean(searchQuery.value);
   searchResults.value = posts.value.filter(post => 
     post.title.toLowerCase().includes(searchQuery.value) || 
     post.excerpt.toLowerCase().includes(searchQuery.value) || 

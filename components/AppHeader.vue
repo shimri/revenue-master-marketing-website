@@ -8,6 +8,7 @@ const switchLocalePath = useSwitchLocalePath();
 const route = useRoute();
 const config = useRuntimeConfig(); // Access runtime config to get environment variables
 
+const getParentRouteName = computed(() => route.path.replace(/^\/(en|pt)(?=\/|$)/, '').split('/')[1]);
 const isScrolled = ref(false); // To track the scroll state
 const isLanguageDropdownOpen = ref(false);
 
@@ -76,12 +77,12 @@ const changeLocale = (locale) => {
 </script>
 
 <template>
-  <nav :class="['h-20 fixed w-full z-10 top-0 start-0 transition-all', isScrolled ? 'bg-quarternary shadow-lg' : 'bg-transparent']" @mouseleave="closeDropdown">
+  <nav :class="['h-20 fixed w-full z-10 top-0 start-0 transition-all bg-white', isScrolled ? 'shadow-lg' : '']" @mouseleave="closeDropdown" @keydown.esc="closeDropdown">
     <div class="container flex flex-wrap items-center justify-between mx-auto p-4 h-full">
       <div class="flex flex-1 items-center justify-start">
         <div class="flex items-center">
           <NuxtLink :to="localePath({name: 'index'})" exact>
-            <img class="block h-8 w-auto" src="/assets/img/logo.svg" alt="Revenue Master">
+            <img class="block h-5 sm:h-8 w-auto" src="/assets/img/logo.svg" alt="Revenue Master">
           </NuxtLink>
         </div>
         <div class="hidden sm:ml-6 lg:flex space-x-8">
@@ -96,9 +97,9 @@ const changeLocale = (locale) => {
                 {{ item.title }}
               </NuxtLink>
               <div v-else class="inline-block text-tertiary cursor-pointer">
-                <span :class="{'active-item': item.id === getParentRouteName }">{{ item.title }}</span>
+                <button type="button" :aria-expanded="item.id === global.currentMenuItem" :aria-controls="`submenu-${item.id}`" :class="{'active-item': item.id === getParentRouteName }" class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-1000" @click="toggleDropdown(item.id)">{{ item.title }}</button>
                 <Transition name="slide-fade">
-                  <div class="modal-sub-item" v-show="item.id === global.currentMenuItem">
+                  <div :id="`submenu-${item.id}`" class="modal-sub-item" v-show="item.id === global.currentMenuItem">
                     <div class="p-20">
                       <div class="container">
                         <div class="grid grid-cols-3 gap-5">
@@ -159,14 +160,15 @@ const changeLocale = (locale) => {
           </ButtonComponent>
         </div>
       </div>
-      <button @click="global.toggleMobileMenu" type="button" class="inline-flex lg:hidden items-center justify-center p-2 w-10 h-10 rounded-md text-gray-500 border-gray-300 border-2">
+      <NuxtLink :to="localePath({ name: 'resources-schedule-demo' })" class="lg:hidden rounded-lg bg-primary-1000 text-white px-3 py-2 text-xs font-semibold mr-2">{{ t('home.scheduleDemo') }}</NuxtLink>
+      <button aria-label="Open menu" aria-controls="menu" :aria-expanded="global.isMobileMenuOpen" @click="global.toggleMobileMenu" type="button" class="inline-flex lg:hidden items-center justify-center p-2 w-10 h-10 rounded-md text-gray-500 border-gray-300 border-2">
         <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
           <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
         </svg>
       </button>
     </div>
   </nav>
-  <MobileMenu class="linline-flex g:hidden" />
+  <MobileMenu />
 </template>
 
 <style scoped>

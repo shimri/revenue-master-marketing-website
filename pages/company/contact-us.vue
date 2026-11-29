@@ -61,14 +61,6 @@ const contactUs = ref([
 const followUs = computed(() => t('contactUs.followUs'));
 const interestedCareerRevenueMaster = computed(() => t('contactUs.interestedCareerRevenueMaster'));
 
-const contactClicked = (contact) => {
-    if (contact && contact.href) {
-        window.open(contact.href, '_blank'); // Opens the link in a new tab
-    } else {
-        console.error('Contact href is not defined');
-    }
-};
-
 // Map to link social media names to imported icons
 const socialIcons = {
     linkedin: linkedinIcon,
@@ -111,7 +103,12 @@ const filteredSocialLinks = computed(() => socialLinks.value.filter(link => link
             >
                 <template #buttons>
                     <div class="flex justify-center">
-                        <ButtonComponent @click="contactClicked(contact)" class="border border-primary-1000" bgColor="bg-white" hoverBgColor="hover:bg-primary" textColor="text-primary-1000">{{ contact.buttonLabel }}</ButtonComponent>
+                        <a
+                            :href="contact.href"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="bg-white hover:bg-primary text-primary-1000 py-2 px-4 rounded-lg min-w-44 max w-full sm:w-auto text-size-7 border border-primary-1000 text-center"
+                        >{{ contact.buttonLabel }}</a>
                     </div>
                 </template>
             </CardComponent>

@@ -1,30 +1,34 @@
 {
-  "allRightsReserved": "©2024 Revenue Master - ALL RIGHTS RESERVED",
+  "allRightsReserved": "©{year} Revenue Master - ALL RIGHTS RESERVED",
   "english": "English",
   "portuguese": "Portuguese",
   "home": {
-    "intro": "<span class='text-primary-1000 font-semibold'>Price Smarter,</span> Grow Faster<br/>Revenue Management by <span class='text-primary-1000 font-semibold'>AI Masters</span>",
-    "subIntro": "At Revenue Master, we empower businesses to maximize their profitability through cutting-edge revenue management software.",
-    "scheduleDemo": "Schedule a Demo",
+    "intro": "Understand your bookings.<br/><span class='text-primary-1000 font-semibold'>Know your next move.</span>",
+    "subIntro": "Hotel reports, forecasts, and room rate guidance in one place. Get the answers you need in Revenue Master, ChatGPT, Claude, or Telegram.",
+    "scheduleDemo": "Request a demo",
+    "film": {
+      "title": "Meet Revenue Master in 66 seconds",
+      "download": "Download the Revenue Master film"
+    },
     "companiesThatTrustUs": "Companies that trust us",
     "keyFeatures": "Key Features",
-    "keyTitle": "Unlock your <span class='text-primary-1000 font-semibold'>Revenue Potential</span> with <span class='text-primary-1000 font-semibold'>AI-Powered</span> solutions",
-    "keyDescription": "At Revenue Master, we are proud to introduce our cutting-edge revenue management software solutions designed to empower business and maximize their profitability. With our innovative AI-Powered technology, we bring a new era of intelligent revenue  optimization to industries worldwide.",
+    "keyTitle": "Understand your hotel.<br/> <span class='text-primary-1000 font-semibold'>Make your next move with confidence.</span>",
+    "keyDescription": "See how your hotel is performing, track new bookings, and plan ahead. Use Revenue Master's reports or ask a question in the assistant you prefer.",
     "keyFeature1": {
-      "title": "Unleash your Revenue Potential",
-      "description": "Our AI-powered solutions provide data-driven  insights and strategic recommendations,  revolutionizing the way youoptimize your pricing strategies. Maximize profits, streamline operations, and make data-backed decisions with ease. Our  software empowers you to achieve sustainable  growth and navigate the evolving landscape  of your industry."
+      "title": "Know where your hotel stands",
+      "description": "See occupancy, average room rate, room revenue, and booking trends together. Compare the hotels you manage."
     },
     "keyFeature2": {
-      "title": "Customized Strategies for Success",
-      "description": "At Revenue Master, we believe that data-driven decision-making is the key to success in today's  fast-paced business environment. Our software is  designed to provide businesses with accurate and timely data, enabling them to make informed decisions that lead to better revenue outcomes."
+      "title": "Plan your next room rate",
+      "description": "Review new bookings, expected demand, and suggested rates before deciding what to change."
     },
     "keyFeature3": {
-      "title": "360° Business Insights",
-      "description": "Gain a comprehensive view of your business with  our powerful reporting capabilities. Revenue Master  integrates seamlessly with your property  management system (PMS) and provides real-time  data from all your outlets. Monitor performance,  track revenue, and stay on top of your financials  with our intuitive live P&L feature."
+      "title": "Keep up with your hotel",
+      "description": "Ask questions in your own words or get a morning summary on Telegram, wherever your day takes you."
     },
     "keyFeature4": {
-      "title": "Real-Time Decision-Making",
-      "description": "Gone are the days of guesswork. With Revenue  Master, you can make smart decisions on the fly.  Our software offers real-time displacement options, allowing you to adapt and adjust your pricing  strategies instantly. Gain a competitive edge by  staying agile and responsive to market dynamics."
+      "title": "Your hotel assistant on Telegram",
+      "description": "Check on your hotels from your phone. Get your morning summary, ask about new bookings or available rooms, and see what needs attention. Ask in English or Hebrew."
     },
     "solutions": {
       "description": "Discover Revenue Master’s <span class=\"text-primary-1000 font-semibold\"> Powerful Solutions</span>",
@@ -32,32 +36,32 @@
       "title": "Solutions"
     },
     "solution1": {
-      "title": "Advanced AI Algorithms",
-      "description": "Leverage the power of artificial  intelligence to gain valuable insights  into market trends, customer  behavior, and real-time data"
+      "title": "Answers to your revenue questions",
+      "description": "Ask how your hotel is performing and see the figures behind the answer, from occupancy and average room rate to RevPAR and room revenue."
     },
     "solution2": {
-      "title": "Personalized Pricing Strategies",
-      "description": "Tailored to your business's unique needs, our software creates customized pricing strategies that drive revenue growth and maximize profitability."
+      "title": "Room rates that fit your hotel",
+      "description": "Review suggested room rates with your hotel's bookings, demand, and business goals in mind."
     },
     "solution3": {
-      "title": "Real-Time  Decision-Making",
-      "description": "Stay agile and responsive with our real-time displacement options, allowing you to adapt pricing strategies quickly."
+      "title": "Evaluate group bookings",
+      "description": "Compare the value of a group booking with the individual bookings it could replace, helping you decide which business to accept."
     },
     "solution4": {
-      "title": "Comprehensive Business Insights",
-      "description": "Gain a 360° view of your business with our integrated reporting capabilities, providing real-time data from all outlets and a live P&L."
+      "title": "See the full picture",
+      "description": "Keep track of hotel performance, booking trends, available rooms, and where your business comes from, all in one place."
     },
     "solution5": {
-      "title": "Future  Predictions",
-      "description": "Unlock the potential of machine learning with Revenue Master's advanced capabilities, which derive insights from past pricing decisions and customer behavior, enabling accurate predictions of future sales and revenue trends."
+      "title": "Plan for the weeks ahead",
+      "description": "See forecasts for occupancy, room revenue, average room rate, and RevPAR. Use them to prepare for busy periods and quieter dates."
     },
     "solution6": {
-      "title": "Real-Time  Insights",
-      "description": "Elevate your business with customizable dashboards and real-time reports, offering a comprehensive view of your revenue performance. These tools empower you to identify opportunities for improvement, ensuring proactive decision-making swiftly. ​"
+      "title": "Use the assistant you prefer",
+      "description": "Ask about your hotel in ChatGPT, Claude, or another supported AI assistant. Get answers from your Revenue Master figures in the place you already work."
     },
     "solution7": {
-      "title": "Enhanced Workflow Efficiency",
-      "description": "Leverage the power of artificial intelligence gain valuable  insights into market trends, customer behavior and  real-time data."
+      "title": "Stay informed on Telegram",
+      "description": "Check your hotel figures, request a morning summary, and see what needs attention, straight from your phone."
     },
     "aboutUs": {
       "title": "About us",
@@ -124,17 +128,17 @@
   "subscribeToOurNewsletter": "Subscribe to our newsletter",
   "submit": "Submit",
   "login": "Login",
-  "scheduleADemo": "Schedule a demo",
+  "scheduleADemo": "Request a demo",
   "SEO": {
-    "defaultDescription": "Revenue Master is a platform that helps you to manage your revenue and grow your business.",
+    "defaultDescription": "Ask about your hotel in ChatGPT, Claude, or Telegram. Revenue Master helps you understand bookings, revenue, room rates, and the weeks ahead.",
     "defaultKeywords": "revenue, business, management, grow, profit, strategy, expansion, marketing, development, innovation, leadership, efficiency, productivity, optimization, investment, operations, analysis, financial, performance, sales, customer, solutions, planning, competitive, market, success, opportunity, branding, sustainability, automation, technology, growth, profitability, entrepreneurship, commerce, scaling, networking, improvement, revenue streams, cost reduction, value creation, profit margin, financial health, market share, ROI (Return on Investment), strategic planning, business intelligence, customer retention, expansion strategy, revenue optimization, business transformation, operational excellence",
     "defaultTitle": "Home page",
     "companyDescription": "Company page description",
     "resourcesDescription": "Resources page description",
-    "solutionsDescription": "Discover our comprehensive solutions designed to unlock your revenue potential. Explore our features and benefits, trusted by leading partners. Schedule a demo today and utilize our revenue calculator to maximize your business growth.",
+    "solutionsDescription": "Understand hotel performance, track new bookings, and plan ahead. Ask your revenue questions in ChatGPT, Claude, your preferred assistant, or Telegram.",
     "productTitle": "Product",
     "productKeywords": "Business analytics tools, AI-driven pricing, Performance dashboards, Market insights, Business forecasting, Revenue management solutions, Data-driven decision making, Small business analytics, Advanced business strategies, Enterprise data solutions",
-    "productDescription": "Our Business Plan offers essential tools including comprehensive Reporting & Performance Dashboards, ideal for small businesses seeking foundational analytics and insights to drive growth. Upgrade to the Smart Plan for AI-driven Pricing and Optimization Level features, alongside advanced Reporting & Performance Dashboards, perfect for businesses aiming to enhance their data-driven decision-making. The Advanced Plan includes Market Insights, Forecasting, and Decision support, in addition to all features of the Smart Plan, designed for businesses ready to take their strategy to the next level with in-depth analytics. The Master Plan offers the full suite of our powerful tools, including Revenue Management, ideal for enterprises looking to maximize revenue and operational efficiency with advanced data solutions.",
+    "productDescription": "See hotel performance, plan room rates, and ask questions in ChatGPT, Claude, or Telegram. Find the right Revenue Master plan for your hotel.",
     "solutionsTitle": "Solutions",
     "solutionsKeywords": "solutions, revenue potential, features, benefits, trusted partners, schedule a demo, revenue calculator",
     "aboutUsTitle": "About us",
@@ -152,14 +156,14 @@
     "blogKeywords": "Revenue Master blog, revenue management insights, artificial intelligence articles, predictive analytics blog, industry trends, business optimization, expert articles, recent blog posts, business strategies, marketing trends, AI in business, data analytics, blog resources, business insights, read more, latest posts",
     "blogDetailKeywords": "Revenue Master blog detail, revenue management blog, AI in revenue management, blog post details, business optimization blog, marketing insights, predictive analytics blog, blog author, recent blog posts, read more, business strategy articles, revenue management insights, data analytics blog, expert opinions, industry trends, blog categories, AI technology in business, SEO for blog posts, read all blog posts",
     "scheduleDemoTitle": "Schedule a demo",
-    "scheduleDemoDescription": "Discover how RevenueMaster can revolutionize your business with our comprehensive scheduling demo. Learn about the key features, including efficient room management and language preferences. Sign up now to experience a streamlined process tailored to your needs. Get in touch with us to schedule your demo and transform your business operations today!",
+    "scheduleDemoDescription": "Request a Revenue Master demo to explore hotel reports, pricing guidance, forecasts, ChatGPT, Claude, and Telegram. Tell us about your hotel.",
     "scheduleDemoKeywords": "RevenueMaster, business scheduling demo, room management, language preferences, business transformation, efficient scheduling, demo sign-up, streamline business operations, scheduling features, business revolution",
     "eventsTitle": "Events",
     "eventsDescription": "This page provides detailed information about upcoming and past events, including dates, descriptions, and categories. Discover our featured events, upcoming events, and post events with detailed insights. Explore and stay updated with our comprehensive event listings.",
     "eventsKeywords": "events, upcoming events, past events, event details, event descriptions, event dates, event categories, featured events, event listings, event updates"
   },
   "product": {
-    "title": "Find the perfect fit for your business needs",
+    "title": "Built for your hotel. Connected to your workflow.",
     "subTitle": "Choose the best plan tailored for your needs:",
     "monthly": "Monthly",
     "yearly": "Yearly",
@@ -204,17 +208,17 @@
     },
     "ourPlans": "See how our plans compare",
     "table": {
-      "row1": "Reporting & Performance Dashboards",
-      "row2": "Cloud Based",
-      "row3": "Mobile Friendly",
-      "row4": "Customizable comprehensive visualization",
-      "row5": "Multi Property",
-      "row6": "Optimization Level",
-      "row7": "Pricing (AI)",
-      "row8": "Virtual RM Assistant",
-      "row9": "Group Pricing",
-      "row10": "Forecast",
-      "row11": "Market Insights",
+      "row1": "Hotel reports and performance figures",
+      "row2": "Access from your browser",
+      "row3": "Use on your phone",
+      "row4": "Charts and reports",
+      "row5": "Manage multiple hotels",
+      "row6": "Room rate guidance",
+      "row7": "Suggested room rates",
+      "row8": "Revenue assistant",
+      "row9": "Evaluate group bookings",
+      "row10": "Occupancy and revenue forecasts",
+      "row11": "Market information",
       "col1": "PRODUCT INCLUSIONS",
       "col2": "BUSINESS",
       "col3": "SMART",
@@ -224,37 +228,37 @@
   "productName": "Product",
   "solutions": {
     "title": "SOLUTIONS",
-    "subTitle": "The Big Leap:<p class=\"text-primary-1000 font-semibold\"> Applying Decision Intelligence</p>",
-    "description": "Decision intelligence is a practical approach that   improves organizational decision-making. It  models decisions as processes and uses intelligence,  analytics, and AI to inform and refine them. This  method supports and enhances human decision-  making and has the potential for automation through augmented analytics and simulations.",
+    "subTitle": "Understand your hotel.<p class=\"text-primary-1000 font-semibold\"> Make your next move with confidence.</p>",
+    "description": "See how your hotel is performing, keep an eye on bookings, and plan ahead. Ask questions in ChatGPT, Claude, or another supported assistant, or check your hotel figures on Telegram.",
     "scheduleDemo": "Schedule a Demo",
     "revenueCalculator": "Revenue Calculator",
     "feature_1": {
-      "title": "Real-Time Decision-Making",
-      "description": "Adapt and adjust your pricing strategies instantly with our real-time displacement options, ensuring you stay competitive in a dynamic market."
+      "title": "Make informed booking decisions",
+      "description": "Weigh the value of a group booking against the individual bookings it could replace. See the figures before deciding which business to accept."
     },
     "feature_2": {
-      "description": "Leverage advanced AI algorithms to  analyze market trends, customer  behavior, and real-time data, enabling  you to make informed pricing decisions.",
-      "title": "Pricing Optimization"
+      "description": "Review suggested room rates alongside your bookings, expected demand, and market information to help decide when to adjust your prices.",
+      "title": "Choose your next room rate"
     },
     "feature_3": {
-      "title": "Personalized Strategies",
-      "description": "Our software creates customized pricing strategies that align with your business objectives, target customer segments, and online channels."
+      "title": "Ask ChatGPT, Claude, or your preferred assistant",
+      "description": "Ask about hotel performance, new bookings, or the weeks ahead in your own words. Get answers from the hotels you choose to share with your assistant."
     },
     "feature_4": {
-      "title": "Comprehensive Insights",
-      "description": "Gain a 360° view of your business with  our integrated reporting capabilities,  providing real-time data from all outlets  and a live P&L."
+      "title": "Check on your hotel through Telegram",
+      "description": "Get your morning summary, ask how many rooms are available, or check what needs attention. Ask in English or Hebrew from your phone."
     },
     "benefit_1": {
-      "title": "A Revenue  Optimized Tool",
-      "description": "With an algorithm to reduce 60% of the time in human analysis & decision-making to 5%."
+      "title": "Spend less time looking for answers",
+      "description": "Ask a question about your hotel and get the figures you need to review performance and plan your next step."
     },
     "benefit_2": {
-      "title": "Marketing at Scale",
-      "description": "Empowering businesses to reach the right audience efficiently with scalable, data-driven marketing solutions tailored to boost revenue and engagement."
+      "title": "Keep your team informed",
+      "description": "Give your team a clear view of hotel performance, booking trends, and the dates that need attention."
     },
     "benefit_3": {
       "title": "Team of  Specialists",
-      "description": "Allocated to help businesses grow  online."
+      "description": "Get support from revenue management specialists as you plan your hotel's pricing and revenue strategy."
     },
     "UNLEASHYOURREVENUEPOTENTIAL": "UNLEASH YOUR REVENUE POTENTIAL",
     "unlockYourRevenuePotential": "Unlock your <span class=\"text-primary-1000 font-semibold\">Revenue Potential</span> with <span class=\"text-primary-1000 font-semibold\">AI-Powered</span> solutions"
@@ -262,12 +266,12 @@
   "solutionsName": "Solutions",
   "aboutUs": {
     "title": "About Us",
-    "subTitle": "Revolutionizing:<span class=\"text-primary-1000 font-semibold\"> Revenue Management</span> with AI.",
-    "description": "At Revenue Master, we believe that intelligent  revenue optimization is the key to success in  today's competitive market. Our advanced AI  algorithms and cutting-edge software solutions  empower businesses to make data-driven decisions  and maximize their profitability.",
-    "keyDescription1": "At Revenue Master, our mission is to empower businesses across the hospitality industry to unlock their full revenue potential. We achieve this by providing innovative, AI-powered revenue management software and expert guidance.",
-    "keyDescription2": "Our commitment is to help businesses optimize their pricing strategies, increase profitability, and stay ahead in the ever-evolving market, driving success for our clients and delivering measurable results.",
+    "subTitle": "Built around the everyday work of <span class='text-primary-1000 font-semibold'>hotel revenue managers.</span>",
+    "description": "Revenue Master brings hotel performance, booking trends, forecasts, and room rate guidance into one place. Our aim is to make it easier to understand your hotel and decide what to do next.",
+    "keyDescription1": "We help hotel teams turn their existing booking figures into a clear picture of performance and the weeks ahead.",
+    "keyDescription2": "Use the reports in Revenue Master, ask questions through your preferred assistant, and get help from our team as you get started.",
     "brandPrimise": "BRAND PROMISE",
-    "revolutionHorizon": "<span class=\"text-white\">The<span class=\"text-primary-1000 font-semibold\"> Revolution</span> is on the <span class=\"text-primary-1000 font-semibold\">Horizon</span></span>",
+    "revolutionHorizon": "Understand your hotel.<br/><span class='text-primary-1000 font-semibold'>Plan your next move.</span>",
     "coreValues": "CORE VALUES",
     "whyChooseUs": "Why <span class=\"text-primary-1000 font-semibold\">Choose Us?</span>",
     "coreValues1": {
@@ -432,7 +436,9 @@
       "allPosts": "< All posts"
     },
     "searchResults": "Search results",
-    "noSearchResults": "No search results found"
+    "noSearchResults": "No search results found",
+    "categories": "Article categories",
+    "searchArticles": "Search articles"
   },
   "close": "Close",
   "firstName": "First name",
@@ -468,7 +474,7 @@
   "contactUsDescription": "Contact Revenue Master for AI-powered  Hotel Revenue Solutions. Elevate your strategy  with us. Reach out at our social platforms.",
   "learnMore": "Learn More",
   "blogDescription": "Unlock AI-Powered Insights: Stay Ahead in Hotel Revenue Management. Explore  our blog at Revenue Master.",
-  "scheduleDemo": "Schedule a demo",
+  "scheduleDemo": "Request a demo",
   "scheduleDemoDescription": "Optimize Your Revenue with Precision: Unleash the Power of AI-driven Revenue Management. Schedule a Demo Today and Experience Smarter Decision-Making in Action!",
   "eventsPage": "Events",
   "eventsDescription": "Experience the Power of Our Brand's Impactful  Events: Explore Engaging Conferences,  Workshops, and Experiences Tailored for Revenue Success!",
@@ -496,6 +502,7 @@
   "preferredLanguageRequired": "Preferred language required",
   "insertNumberOfRooms": "Insert number of rooms",
   "numberOfRoomsRequired": "Number of rooms required",
+  "consentRequired": "Please agree to the privacy notice",
   "events": {
     "exploreOurUpcomingAndPastEvents": "Explore our upcoming and past events",
     "seeAll": "See all",
@@ -594,5 +601,263 @@
     "companyNameRequired": "Company name is required",
     "companyName": "Company name",
     "insertCompanyName": "Insert company name"
+  },
+  "aiConnections": {
+    "eyebrow": "Work the way you prefer",
+    "title": "The same hotel figures. More ways to ask.",
+    "description": "Keep using Revenue Master, or ask through an assistant you already know.",
+    "chatgpt": {
+      "title": "ChatGPT & Claude",
+      "description": "Ask about performance, new bookings, and the weeks ahead using your Revenue Master figures."
+    },
+    "clients": {
+      "title": "Your preferred AI assistant",
+      "description": "Use another supported assistant to ask about the hotels you manage. We can help check whether yours works."
+    },
+    "telegram": {
+      "title": "Your assistant on Telegram",
+      "description": "Get your morning summary or ask about bookings and available rooms from your phone, in English or Hebrew."
+    },
+    "questionsTitle": "Start with a question",
+    "questions": {
+      "performance": "How did my hotel perform last week?",
+      "pickup": "How many new bookings have come in for this weekend?",
+      "forecast": "How full is my hotel expected to be next month?"
+    },
+    "accessTitle": "You decide what to share",
+    "accessDescription": "You choose which hotels your AI assistant can see. It can view your figures, but it cannot change prices or hotel settings. On Telegram, you can only see the hotels you have access to in Revenue Master.",
+    "cta": "Book a demo"
+  },
+  "design": {
+    "hero": {
+      "reports": "Hotel reports",
+      "rates": "Room rate guidance",
+      "forecasts": "Revenue forecasts",
+      "imageAlt": "Illustrative boutique hotel terrace overlooking the sea",
+      "overview": "Your hotel, in clear view",
+      "sample": "Sample figures"
+    },
+    "demo": {
+      "workspace": "Morning review",
+      "choose": "Choose your question",
+      "try": "Explore the example",
+      "you": "Your question"
+    }
+  },
+  "productOverview": {
+    "title": "Your hotel insights, wherever you work",
+    "description": "Use Revenue Master for reports, room rate guidance, and forecasts. Check your figures in Chrome, or ask questions in ChatGPT, Claude, and Telegram."
+  },
+  "chromeExtension": {
+    "eyebrow": "Revenue Master for Chrome",
+    "title": "Your hotel, one click away",
+    "description": "Keep your hotel figures close while you work. Open the Revenue Master extension in Chrome for a quick view of performance and new bookings.",
+    "features": [
+      "Check occupancy, average room rate, and room revenue",
+      "See new bookings over the last day and week",
+      "Switch hotels or open your full Revenue Master dashboard"
+    ],
+    "cta": "Ask about the Chrome extension",
+    "imageAlt": "Illustrative Revenue Master browser dashboard with the Chrome extension open on the right, showing hotel performance and new bookings",
+    "caption": "Illustrative product image with sample figures. Ask our team to help you get started with the extension."
+  },
+  "pmReview": {
+    "eyebrow": "For hotel owners and revenue managers",
+    "showExample": "See a morning review",
+    "benefitsTitle": "Make room for better revenue decisions",
+    "benefitsDescription": "Start with a clear picture of your hotel, then choose your next move.",
+    "reviewsTitle": "Hear from hotel teams",
+    "reviewsDescription": "Customers already using Revenue Master in their day-to-day work.",
+    "gettingStartedTitle": "Start with the hotel system you already use",
+    "gettingStartedDescription": "Tell us about your hotels. We will check the connection, walk through your figures, and help you choose the right setup.",
+    "steps": {
+      "connect": {
+        "title": "Tell us about your hotel",
+        "description": "We check your current hotel system and what you want to achieve."
+      },
+      "review": {
+        "title": "Review your hotel figures",
+        "description": "See your bookings, performance, and forecasts together."
+      },
+      "choose": {
+        "title": "Choose how you want to work",
+        "description": "Use Revenue Master, your preferred assistant, or Telegram."
+      }
+    },
+    "finalTitle": "See what Revenue Master could do for your hotel",
+    "finalDescription": "Walk through reporting, room rate guidance, and the new assistants with our team.",
+    "example": {
+      "eyebrow": "A morning review, in your own words",
+      "title": "Ask a question. See what needs attention.",
+      "description": "Choose a question to explore a simple example of a hotel review.",
+      "label": "Illustrative example · sample figures, not live hotel data",
+      "hotel": "Example Hotel",
+      "assistant": "Your revenue assistant",
+      "pickup": {
+        "label": "New bookings",
+        "question": "How are bookings looking for this weekend?",
+        "answer": "12 new bookings have come in since Monday: 8 for Friday and 4 for Saturday.",
+        "why": "Compare the nights before deciding where to focus your pricing review."
+      },
+      "performance": {
+        "label": "Hotel performance",
+        "question": "How did my hotel perform last week?",
+        "answer": "Occupancy was 76%, with an average room rate of €150. That gives RevPAR of €114.",
+        "why": "See the key figures together before opening a more detailed report."
+      },
+      "forecast": {
+        "label": "The weeks ahead",
+        "question": "How full is my hotel expected to be next month?",
+        "answer": "The sample forecast shows 72% occupancy next month. The second week is expected to be quieter.",
+        "why": "Review quieter dates early and plan what to do next."
+      },
+      "whyTitle": "Why it helps"
+    },
+    "faqTitle": "Before you get started",
+    "faq": {
+      "systems": {
+        "question": "Does it work with my hotel system?",
+        "answer": "Connections include Mews, MiniHotel, Cloudbeds, Optima, Priority, and Oracle OPERA. Tell us which system you use so we can confirm the setup for your hotel."
+      },
+      "setup": {
+        "question": "What do I need, and how long does setup take?",
+        "answer": "We need to know your hotel system, the hotels you manage, and the reports you need. Setup time depends on the connection and the information available. We will confirm the steps and timing with you."
+      },
+      "help": {
+        "question": "Who helps me get started?",
+        "answer": "Our team will walk through your hotel system and how you want to use Revenue Master. You can contact us at info{'@'}revenuemaster.io with questions."
+      },
+      "rates": {
+        "question": "Can ChatGPT or Claude change my room rates?",
+        "answer": "No. These connections can view the hotel figures you choose to share, but cannot change room rates or hotel settings. Pricing guidance is reviewed in Revenue Master."
+      },
+      "access": {
+        "question": "Who can see my hotel figures?",
+        "answer": "You choose which hotels an AI assistant can see. On Telegram, you can only see the hotels you already have access to in Revenue Master."
+      },
+      "plans": {
+        "question": "Which plan includes ChatGPT and Telegram?",
+        "answer": "Ask our team to confirm the plan and setup for your hotels, including ChatGPT, Claude, and Telegram. We will explain what is included before you choose."
+      }
+    },
+    "plans": {
+      "title": "Choose the support your hotel needs",
+      "description": "Start with reporting, add room rate guidance, or bring forecasts and market information into your planning.",
+      "business": {
+        "name": "Business",
+        "for": "For teams that need a clear view of hotel performance.",
+        "features": [
+          "Hotel reports and dashboards",
+          "New bookings and booking pace",
+          "View the hotels you manage"
+        ]
+      },
+      "smart": {
+        "name": "Smart",
+        "for": "For teams that also want help reviewing room rates.",
+        "features": [
+          "Everything in Business",
+          "Suggested room rates",
+          "Revenue assistant and group booking evaluation"
+        ]
+      },
+      "advanced": {
+        "name": "Advanced",
+        "for": "For teams that want to plan further ahead.",
+        "features": [
+          "Everything in Smart",
+          "Occupancy and revenue forecasts",
+          "Market information"
+        ]
+      },
+      "quote": "Ask for a quote",
+      "priceTitle": "A quote for your hotels",
+      "priceDescription": "Tell us how many hotels and rooms you manage, and what you need help with. Our team will confirm the price, setup, and terms before you decide.",
+      "assistantNote": "Interested in ChatGPT, Claude, or Telegram? Ask us to confirm what is included for your hotels."
+    },
+    "solutions": {
+      "title": "Start with the decision in front of you",
+      "description": "From your morning review to a group booking request, bring the relevant hotel figures together.",
+      "morning": {
+        "title": "Your morning revenue review",
+        "description": "Check hotel performance, new bookings, available rooms, and what needs attention. Ask a follow-up question when you need more detail."
+      },
+      "rates": {
+        "title": "Your next room rate decision",
+        "description": "Review booking pace, expected demand, and suggested room rates together before deciding what to change."
+      },
+      "groups": {
+        "title": "Your next group booking",
+        "description": "Compare the value of a group with the individual bookings it could replace, helping you decide which business to accept."
+      }
+    },
+    "demo": {
+      "title": "Let’s look at your hotel together",
+      "description": "Tell us a little about your hotel. We will get in touch to arrange a walkthrough and answer your questions.",
+      "whatTitle": "What we will cover",
+      "topics": [
+        "Your hotel reports and booking trends",
+        "Room rate guidance and forecasts",
+        "Asking questions in ChatGPT, Claude, or Telegram",
+        "Your hotel system, setup, and the right plan"
+      ],
+      "formTitle": "Request your demo",
+      "name": "Your name",
+      "email": "Work email",
+      "hotel": "Hotel or hotel group",
+      "message": "What would you like help with? (optional)",
+      "consent": "I agree that Revenue Master can use these details to respond to my request.",
+      "submit": "Request a demo",
+      "sending": "Sending your request…",
+      "preview": "Local website preview. Requests submitted here are emailed to our team.",
+      "savedTitle": "Thank you — your request has been sent",
+      "savedDescription": "Our team will contact you to arrange your demo. We look forward to learning about your hotel.",
+      "error": "We could not send your request. Please try again later or email us directly.",
+      "emailAlternative": "Prefer to email us?",
+      "nextTitle": "What happens next",
+      "nextDescription": "Your request is emailed to our team. We will contact you to agree on a time and check what you want to explore."
+    }
+  },
+  "cloudbedsPage": {
+    "eyebrow": "Revenue Master for Cloudbeds",
+    "seoTitle": "Revenue Master for Cloudbeds",
+    "seoDescription": "Connect Cloudbeds to Revenue Master. Get nightly price proposals from forecast demand, approve them, and send only approved prices and restrictions to Cloudbeds.",
+    "title": "Nightly prices from forecast demand, sent to Cloudbeds after you approve",
+    "description": "Revenue Master reads your Cloudbeds bookings, forecasts demand and proposes prices and restrictions for every night. You review and approve, and only approved changes are written to Cloudbeds.",
+    "imageAlt": "Revenue Master pricing calendar with proposed nightly prices for a Cloudbeds property",
+    "featuresTitle": "What you get with Cloudbeds",
+    "features": [
+      "Nightly price proposals based on forecast demand",
+      "Review and approve prices and restrictions before Cloudbeds changes",
+      "Manage minimum and maximum stay, closed to arrival or departure, and stop-sell",
+      "Every approved change is read back from Cloudbeds to confirm it",
+      "New bookings and group blocks flow in automatically, keeping forecasts current",
+      "Group accounts choose which Cloudbeds properties to connect"
+    ],
+    "connectTitle": "Connect in a few minutes",
+    "connectSteps": [
+      "Sign in to Revenue Master and open Integrations.",
+      "Choose Cloudbeds and approve access on the Cloudbeds sign-in page.",
+      "Pick the properties to connect. Bookings start syncing right away."
+    ],
+    "groupNote": "Nothing is sent to Cloudbeds until an owner or admin turns on sending approved changes.",
+    "accessTitle": "What Revenue Master uses",
+    "accessRead": "Reads: property details, rooms, rates, reservations, taxes and fees, room blocks and allotment blocks.",
+    "accessWrite": "Updates: rates and restrictions, and only the changes you approve.",
+    "supportLink": "Setup guide",
+    "privacyLink": "Privacy Policy",
+    "finalTitle": "Try Revenue Master with your Cloudbeds property",
+    "finalDescription": "Request the three-month free trial or a short demo. We will check your Cloudbeds setup and help you connect."
+  },
+  "trial": {
+    "cta": "Request your 3-month free trial",
+    "eligibility": "Free for three months for hotels on a supported hotel system, including Cloudbeds, Mews and MiniHotel, subject to a compatibility check.",
+    "title": "Try Revenue Master with your hotel",
+    "description": "Tell us about your hotel and your PMS. Our team will check compatibility and contact you about the three-month free trial.",
+    "formTitle": "Request your free trial",
+    "submit": "Request your free trial",
+    "demoAlternative": "Prefer a demo? Request a walkthrough.",
+    "nextDescription": "Your request is emailed to our team. We will confirm compatibility with your hotel system and discuss the next steps with you.",
+    "savedDescription": "Our team will contact you to check your hotel system and discuss your three-month free trial."
   }
 }

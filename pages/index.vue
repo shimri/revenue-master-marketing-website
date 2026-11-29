@@ -1,396 +1,166 @@
 <script setup>
-import { onMounted, ref, reactive } from 'vue';
-import axios from 'axios';
-import { useI18n } from 'vue-i18n';
 import icon1 from '@/assets/img/home/icon1.svg';
 import icon2 from '@/assets/img/home/icon2.svg';
-import icon3 from '@/assets/img/home/icon3.svg';
 import icon4 from '@/assets/img/home/icon4.svg';
-import icon5 from '@/assets/img/home/icon5.svg';
-import icon6 from '@/assets/img/home/icon6.svg';
-import icon7 from '@/assets/img/home/icon7.svg';
-import icon8 from '@/assets/img/home/icon8.svg';
-import icon9 from '@/assets/img/home/icon9.svg';
-import icon10 from '@/assets/img/home/icon10.svg';
-import icon11 from '@/assets/img/home/icon11.svg';
-
 const { t } = useI18n();
-const swiperContainers = reactive([]);
 const config = useRuntimeConfig();
 const route = useRoute();
-const router = useRouter();
 const localePath = useLocalePath();
-
-useSeoMeta({
-  title: '',
-  ogTitle: 'Revenue Master',
-  description: t('SEO.defaultDescription'),
-  ogDescription: t('SEO.defaultDescription'),
-  ogUrl: config.public.urlWebsite + route.path,
-});
-
-// key features data
-const keyFeatures = ref([
-  {
-    title: t('home.keyFeature1.title'),
-    description: t('home.keyFeature1.description'),
-    icon: icon1
-  },
-  {
-    title: t('home.keyFeature2.title'),
-    description: t('home.keyFeature2.description'),
-    icon: icon2
-  },
-  {
-    title: t('home.keyFeature3.title'),
-    description: t('home.keyFeature3.description'),
-    icon: icon3
-  },
-  {
-    title: t('home.keyFeature4.title'),
-    description: t('home.keyFeature4.description'),
-    icon: icon4
-  }
-]);
-
-// solutions data
-const solutions = ref([
-  {
-    title: t('home.solution1.title'),
-    description: t('home.solution1.description'),
-    icon: icon5
-  },
-  {
-    title: t('home.solution2.title'),
-    description: t('home.solution2.description'),
-    icon: icon6
-  },
-  {
-    title: t('home.solution3.title'),
-    description: t('home.solution3.description'),
-    icon: icon7
-  },
-  {
-    title: t('home.solution4.title'),
-    description: t('home.solution4.description'),
-    icon: icon8
-  },
-  {
-    title: t('home.solution5.title'),
-    description: t('home.solution5.description'),
-    icon: icon9
-  },
-  {
-    title: t('home.solution6.title'),
-    description: t('home.solution6.description'),
-    icon: icon10
-  },
-  {
-    title: t('home.solution7.title'),
-    description: t('home.solution7.description'),
-    icon: icon11
-  }
-]);
-
-// swiper breakpoints
-const soluitonsBreakpoints = ref({
-  768: {
-    slidesPerView: 2,
-    spaceBetween: 10
-  },
-  1280: {
-    slidesPerView: 3,
-    spaceBetween: 15
-  }
-});
-
-// Testimonials (Localized data from Contentful)
-const testimonials = ref([]);
-
-const fetchTestimonials = async () => {
+useSeoMeta({ title: '', ogTitle: 'Revenue Master', description: t('SEO.defaultDescription'), ogDescription: t('SEO.defaultDescription'), ogUrl: config.public.urlWebsite + route.path });
+const benefits = computed(() => [icon1, icon2, icon4].map((icon, index) => ({
+  icon, title: t(`home.keyFeature${index + 1}.title`), description: t(`home.keyFeature${index + 1}.description`),
+})));
+const { data: testimonials } = await useAsyncData('home-testimonials', async () => {
   try {
-    const spaceId = config.public.contentfulSpaceId;
-    const accessToken = config.public.contentfulAccessToken;
-
-    // Define the normalizeLocale function
-    const normalizeLocale = (userLocale) => {
-      return userLocale.startsWith('en') ? 'en' : userLocale.startsWith('pt') ? 'en' : 'en'; // Fallback to 'en'
-    };
-
-    const currentLocale = normalizeLocale(useI18n().locale.value); // Get current locale
-
-    const url = `https://cdn.contentful.com/spaces/${spaceId}/entries?access_token=${accessToken}&content_type=testimonial&locale=${currentLocale}&include=2`;
-
-    const response = await axios.get(url);
-    
-    const assets = response.data.includes?.Asset?.reduce((acc, asset) => {
-      acc[asset.sys.id] = `https:${asset.fields.file.url}`;
-      return acc;
-    }, {}) || {};
-
-    testimonials.value = response.data.items.map(item => ({
-      authorName: item.fields.authorName || '',
-      authorRole: item.fields.authorRole || '',
-      text: item.fields.text || '',
-      stars: item.fields.stars || 0,
-      authorImage: assets[item.fields.authorImage?.sys.id] || null,  // Map image using asset ID
-    }));
-  } catch (error) {
-    console.error('Error fetching testimonials:', error);
-  }
-};
-
-// swiper breakpoints for reviews/testimonials
-const reviewsBreakpoints = ref({
-  768: {
-    slidesPerView: 2
-  },
-  1024: {
-    slidesPerView: 2,
-    grid: {
-      rows: 2,
-      fill: 'row',
-    }
-  },
-  1280: {
-    slidesPerView: 3,
-    grid: {
-      rows: 2,
-      fill: 'row',
-    }
+    const response = await $fetch(`https://cdn.contentful.com/spaces/${config.public.contentfulSpaceId}/entries`, {
+      query: { access_token: config.public.contentfulAccessToken, content_type: 'testimonial', locale: 'en', include: 2 }, timeout: 8000,
+    });
+    return response.items.slice(0, 3).map(item => ({ id: item.sys.id, ...item.fields }));
+  } catch {
+    console.error('Customer reviews are temporarily unavailable.');
+    return [];
   }
 });
-
-// blog data from Contentful
-const blogPosts = ref([]);
-
-const fetchBlogPosts = async () => {
-  try {
-    const spaceId = config.public.contentfulSpaceId;   // Accessing environment variable
-    const accessToken = config.public.contentfulAccessToken; // Accessing environment variable
-    const { locale } = useI18n(); // Get the current locale
-
-    // Normalize locale (fallback to 'en' if unsupported)
-    const normalizeLocale = (userLocale) => {
-      return userLocale.startsWith('en') ? 'en' : userLocale.startsWith('pt') ? 'en' : 'en'; // Fallback to 'en'
-    };
-    const currentLocale = normalizeLocale(locale.value);
-
-    // URL with normalized locale included
-    const url = `https://cdn.contentful.com/spaces/${spaceId}/entries?access_token=${accessToken}&content_type=blogPost&order=-sys.createdAt&limit=5&locale=${currentLocale}`;
-    
-    const response = await axios.get(url);
-    
-    const assets = response.data.includes?.Asset?.reduce((acc, asset) => {
-      acc[asset.sys.id] = `https:${asset.fields.file.url}`;
-      return acc;
-    }, {}) || {};
-
-    const posts = response.data.items.map((item) => ({
-      id: item.sys.id,
-      title: item.fields.title || '', // Fallback if title is missing
-      excerpt: item.fields.excerpt || '', // Fallback if excerpt is missing
-      description: item.fields.description?.content[0]?.content[0]?.value || '', // Fallback if description is missing
-      image: assets[item.fields.image?.sys.id] || null,  // Map the image id to the actual URL
-      date: item.fields.postDate ? new Date(item.fields.postDate).toLocaleDateString() : '', // Fallback for date
-      authorName: item.fields.authorName || '', // Fallback for author name
-      avatar: assets[item.fields.authorImage?.sys.id] || null,  // Map author image id to actual URL
-    }));
-
-    blogPosts.value = posts;
-  } catch (error) {
-    console.error('Error fetching blog posts:', error);
-  }
-};
-
-onMounted(() => {
-  fetchBlogPosts();
-  fetchTestimonials(); // Fetch testimonials on component mount
-  swiperContainers.forEach(swiper => {
-    if (swiper && swiper.shadowRoot) {
-      applyStylesToShadowRoot(swiper.shadowRoot);
-    }
-  });
-});
-
-const blogPostsBreakpoints = ref({
-  640: {
-    slidesPerView: 2,
-    spaceBetween: 10
-  },
-  1280: {
-    slidesPerView: 3,
-    spaceBetween: 15
-  },
-  1536: {
-    slidesPerView: 4,
-    spaceBetween: 20
-  }
-});
-
-const applyStylesToShadowRoot = (shadowRoot) => {
-  const style = document.createElement('style');
-  style.textContent = `
-    .swiper-pagination-bullet-active {
-      background-color: var(--primary-color)!important;
-      width: 30px!important;
-      border-radius: 30px!important;
-    }
-    .swiper-pagination {
-      bottom: 0!important;
-    }
-  `;
-  shadowRoot.appendChild(style);
-};
-
-function navigationToIdPage(post) {
-  // router.push({ name: 'resources-blog-id', params: { id: post.id } });
-  const localizedPath = localePath(`/resources/blog/${post.id}`);
-  router.push(localizedPath);
-}
-
-// Computed properties for reactive v-html content
-const introHtml = computed(() => t('home.intro'));
-const keyTitleHtml = computed(() => t('home.keyTitle'));
-const solutionsDescriptionHtml = computed(() => t('home.solutions.description'));
-const reviewsSubTitleHtml = computed(() => t('home.reviews.subTitle'));
-
 </script>
 
 <template>
-  <section class="flex flex-col items-center justify-center mb-20 md:mb-0 gap-5 pt-10 sm:pt-0">
-    <div class="text-size-1 font-medium max-w-3xl text-center" v-html="introHtml"/>
-    <p class="text-size-5 text-secondary font-medium !leading-8 max-w-xl text-center">{{ $t('home.subIntro') }}</p>
-    <ButtonComponent @handle-click="$router.push(localePath({name: 'resources-schedule-demo'}))">{{  $t('home.scheduleDemo') }}</ButtonComponent>
-    <div class="mt-10">
-      <img class="block sm:hidden" src="/assets/img/home/charts_vertical.svg" alt="Vertical Charts">
-      <img class="hidden sm:block" src="/assets/img/home/charts.svg" alt="Charts">
+  <section class="hotel-hero">
+    <div class="hero-copy">
+    <p class="hero-eyebrow">{{ $t('pmReview.eyebrow') }}</p>
+    <h1 v-html="$t('home.intro')" />
+    <p class="hero-description">{{ $t('home.subIntro') }}</p>
+    <div class="flex flex-wrap gap-3">
+      <ButtonComponent @handle-click="$router.push({ path: localePath({ name: 'resources-schedule-demo' }), query: { intent: 'trial' } })">{{ $t('trial.cta') }}</ButtonComponent>
+      <NuxtLink :to="localePath({ name: 'resources-schedule-demo' })" class="hero-example-link">{{ $t('home.scheduleDemo') }}</NuxtLink>
+      <NuxtLink :to="{ path: localePath({ name: 'index' }), hash: '#morning-review' }" class="hero-example-link">{{ $t('pmReview.showExample') }} <span aria-hidden="true">↗</span></NuxtLink>
+    </div>
+      <p class="text-sm leading-6 mt-4 text-white">{{ $t('trial.eligibility') }}</p>
+      <div class="hero-topics" aria-label="Hotel planning tools">
+        <span>{{ $t('design.hero.reports') }}</span>
+        <span>{{ $t('design.hero.rates') }}</span>
+        <span>{{ $t('design.hero.forecasts') }}</span>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img class="hotel-photo" src="/img/hotel-hero.jpg" :alt="$t('design.hero.imageAlt')" width="1122" height="1402" fetchpriority="high" />
+      <div class="hero-charts">
+        <div class="flex items-center justify-between gap-3 px-4 pt-4">
+          <span class="text-xs font-semibold text-tertiary">{{ $t('design.hero.overview') }}</span>
+          <span class="text-[10px] text-secondary">{{ $t('design.hero.sample') }}</span>
+        </div>
+        <img class="w-full" src="@/assets/img/home/charts.svg" alt="Illustration of hotel performance charts" width="1118" height="276" />
+      </div>
     </div>
   </section>
-  <section class="flex flex-col items-center justify-center mb-20 gap-5">
-    <p class="text-size-6 font-medium text-gray-300">{{ $t('home.companiesThatTrustUs').toUpperCase() }}</p>
-    <img src="/assets/img/home/partners.svg" alt="partners">
-  </section>
-  <section class="flex flex-col items-center justify-center mb-20 gap-5">
-    <p class="text-size-6 font-medium text-center text-primary-1000">{{ $t('home.keyFeatures').toUpperCase() }}</p>
-    <div class="text-size-1 font-medium max-w-3xl text-center" v-html="keyTitleHtml"/>
-    <p class="text-size-5 text-secondary font-medium !leading-8 max-w-3xl text-center">{{ $t('home.keyDescription') }}</p>
-  </section>
-  <section class="flex justify-center mb-20">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-32">
-      <CardComponent 
-        v-for="keyFeature in keyFeatures" 
-        :key="keyFeature.title" 
-        :card="keyFeature" 
-      />
-    </div>
-  </section>
-  <section class="flex flex-col items-center justify-center mb-20 gap-5">
-    <h1 class="text-size-6 font-medium text-center text-primary-1000">{{ $t('home.solutions.title').toUpperCase() }}</h1>
-    <div class="text-size-1 font-medium max-w-3xl text-center" v-html="solutionsDescriptionHtml"/>
-    <p class="text-size-5 text-secondary font-medium !leading-8 max-w-xl text-center">{{ $t('home.keyDescription') }}</p>
-    <ButtonComponent @handle-click="$router.push(localePath({name: 'solutions'}))">{{  $t('home.solutions.explore') }}</ButtonComponent>
-  </section>
-  <section class="mb-20"> 
-    <swiper-container 
-      class="swiper"
-      :ref="el => swiperContainers[0] = el"
-      slides-per-view="1" 
-      :breakpoints="soluitonsBreakpoints" 
-      :mousewheel-force-to-axis="true"
-      :pagination="{
-        clickable: true,
-      }"
-    >
-      <swiper-slide class="swiper-slide" v-for="solution in solutions" :key="solution.title">
-        <CardComponent
-          :card="solution"
-          class="card p-8 h-full"
-        />
-      </swiper-slide>
-    </swiper-container>
+  <section class="customer-strip" aria-label="Revenue Master customers">
+    <p class="text-sm leading-6 text-secondary max-w-52">{{ $t('pmReview.reviewsDescription') }}</p>
+    <img class="w-full max-w-xl" src="@/assets/img/home/partners.svg" alt="Rom Farm, GLOW, and Shittim" />
   </section>
   <section class="mb-20">
-    <InfoSection 
-      :sectionTitle="$t('home.aboutUs.title').toUpperCase()" 
-      :subTitle="$t('home.aboutUs.subTitle')"
-      :description="$t('home.aboutUs.description')"
-    >
-      <template #buttons>
-        <ButtonComponent class="mb-10" @handle-click="$router.push(localePath({name: 'company-about-us'}))">{{  $t('home.aboutUs.knowMore') }}</ButtonComponent>
-      </template>
-      <template #image>
-        <img src="@/assets/img/home/about_us.svg" alt="image" />
-      </template>
-    </InfoSection>
+    <figure class="mx-auto max-w-6xl">
+      <video
+        class="block w-full aspect-video rounded-2xl bg-gray-900 shadow-lg"
+        controls
+        playsinline
+        preload="none"
+        :poster="'/videos/revenue-master-brand-film-v1-poster.webp'"
+        :aria-label="$t('home.film.title')"
+      >
+        <source src="/videos/revenue-master-brand-film-v1.mp4" type="video/mp4" />
+        <track kind="captions" src="/videos/revenue-master-brand-film-v1-en.vtt" srclang="en" label="English" />
+        <a href="/videos/revenue-master-brand-film-v1.mp4">{{ $t('home.film.download') }}</a>
+      </video>
+    </figure>
   </section>
-  <section id="testimonials" class="flex flex-col items-center justify-center mb-20 gap-5">
-    <h1 class="text-size-6 font-medium text-center text-primary-1000">{{ $t('home.reviews.title').toUpperCase() }}</h1>
-    <div class="text-size-1 font-medium max-w-3xl text-center" v-html="reviewsSubTitleHtml"/>
-    <swiper-container
-      class="swiper"
-      :ref="el => swiperContainers[1] = el"
-      slides-per-view="1"
-      :breakpoints="reviewsBreakpoints"
-      :mousewheel-force-to-axis="true"
-      :pagination="{
-        clickable: true,
-      }"
-    >
-      <swiper-slide class="swiper-slide" v-for="testimonial in testimonials" :key="testimonial.authorName">
-        <div class="card p-8 flex flex-col justify-between h-full">
-          <div class="flex flex-col justify-between grow">
-            <img class="h-6 max-w-32 mb-4" src="@/assets/img/home/review_stars.svg" alt="review_stars">
-            <!-- <img class="h-6 max-w-32 mb-4" :src="`/assets/img/home/review_stars_${testimonial.stars}.svg`" alt="review_stars"> -->
-            <p class="text-size-6 mb-4 font-semibold !leading-8">{{ testimonial.text }}</p>
-            <hr class="my-4 border-gray-300">
-          </div>
-            <div class="flex gap-4">
-              <img class="h-20" :src="testimonial.authorImage" alt="avatar">
-              <div class="flex flex-col justify-center">
-                <h1 class="text-size-6 font-bold">{{ testimonial.authorName }}</h1>
-                <p class="text-size-8 text-secondary">{{ testimonial.authorRole }}</p>
-              </div>
-            </div>
-        </div>
-      </swiper-slide>
-    </swiper-container>
-  </section>
-  <section class="bg-primary-1000 mb-20 rounded-3xl">
-    <PromoBanner/>
-  </section>
-  <section class="flex flex-col mb-20 gap-5">
-    <div class="flex justify-between">
-      <h1 class="text-size-2 font-semibold">{{ $t('home.blog.title') }}</h1>
-      <ButtonComponent @handle-click="$router.push(localePath({name: 'resources-blog'}))" bgColor="bg-gray-100" textColor="text-black" hoverBgColor="hover:bg-gray-100" class="hidden md:block border border-gray-300">{{  $t('home.blog.readAllBlogPosts') }}</ButtonComponent>
+  <MorningReview />
+  <section class="mb-20" aria-labelledby="benefits-title">
+    <h2 id="benefits-title" class="section-heading mb-4">{{ $t('pmReview.benefitsTitle') }}</h2>
+    <p class="text-base leading-7 text-secondary mb-8">{{ $t('pmReview.benefitsDescription') }}</p>
+    <div class="grid md:grid-cols-3 gap-5">
+      <CardComponent v-for="benefit in benefits" :key="benefit.title" :card="benefit" class="benefit-card" image-class="h-12" title-class="!text-lg" description-class="!text-base !leading-7" />
     </div>
-    <swiper-container 
-      class="swiper"
-      :ref="el => swiperContainers[3] = el"
-      slides-per-view="1" 
-      :breakpoints="blogPostsBreakpoints"
-      :mousewheel-force-to-axis="true"
-      :pagination="{
-        clickable: true,
-      }"
-    >
-      <swiper-slide class="swiper-slide" v-for="post in blogPosts" :key="post.title">
-        <PostCard  class="cursor-pointer" :post="post" @click="navigationToIdPage"/>
-      </swiper-slide>
-    </swiper-container>
-    <div class="button md:hidden">
-      <ButtonComponent @handle-click="$router.push(localePath({name: 'resources-blog'}))" bgColor="bg-gray-100" textColor="text-black" hoverBgColor="hover:bg-gray-100" class="border border-gray-300">{{  $t('home.blog.readAllBlogPosts') }}</ButtonComponent>
+  </section>
+  <ChromeExtension />
+  <AiConnections />
+  <section class="mb-16" aria-labelledby="customer-reviews-title">
+    <h2 id="customer-reviews-title" class="section-heading mb-4">{{ $t('pmReview.reviewsTitle') }}</h2>
+    <p class="text-base leading-7 text-secondary mb-6">{{ $t('pmReview.reviewsDescription') }}</p>
+    <div v-if="testimonials?.length" class="grid md:grid-cols-3 gap-6">
+      <figure v-for="testimonial in testimonials" :key="testimonial.id" class="review-card">
+        <span aria-hidden="true" class="text-4xl text-primary-1000 leading-none">“</span>
+        <blockquote class="text-base leading-7 mb-5 mt-3">{{ testimonial.text }}</blockquote>
+        <figcaption class="text-sm leading-6"><span class="font-semibold">{{ testimonial.authorName }}</span><br/><span class="text-secondary">{{ testimonial.authorRole }}</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="mb-16" aria-labelledby="setup-title">
+    <h2 id="setup-title" class="section-heading mb-4">{{ $t('pmReview.gettingStartedTitle') }}</h2>
+    <p class="text-base leading-7 text-secondary max-w-3xl mb-8">{{ $t('pmReview.gettingStartedDescription') }}</p>
+    <ol class="grid md:grid-cols-3 gap-6">
+      <li v-for="(step, index) in ['connect', 'review', 'choose']" :key="step" class="border-t-2 border-primary-1000 pt-5">
+        <p class="text-4xl font-semibold text-primary-1000 mb-4">0{{ index + 1 }}</p>
+        <h3 class="text-lg font-semibold mb-3">{{ $t(`pmReview.steps.${step}.title`) }}</h3>
+        <p class="text-base leading-7 text-secondary">{{ $t(`pmReview.steps.${step}.description`) }}</p>
+      </li>
+    </ol>
+  </section>
+  <GettingStartedFaq />
+  <section class="final-invitation">
+    <div class="relative max-w-2xl">
+    <h2 class="text-2xl md:text-4xl font-semibold leading-tight mb-4">{{ $t('pmReview.finalTitle') }}</h2>
+    <p class="text-base leading-7 max-w-2xl mb-6">{{ $t('pmReview.finalDescription') }}</p>
+    <p class="text-sm leading-6 mb-5">{{ $t('trial.eligibility') }}</p>
+    <ButtonComponent bg-color="bg-white" text-color="text-primary-1000" hover-bg-color="hover:bg-gray-100" @handle-click="$router.push({ path: localePath({ name: 'resources-schedule-demo' }), query: { intent: 'trial' } })">{{ $t('trial.cta') }}</ButtonComponent>
     </div>
   </section>
 </template>
 
 <style scoped>
-  .swiper {
-    width: 100%;
-    max-width: 100%;
-  }
-  .swiper-slide{
-    height: auto!important;
-    padding: 1.5rem;
-  }
+.hotel-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  margin: 24px 0 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #351916;
+}
+.hero-copy { padding: clamp(28px, 4vw, 56px); color: white; align-self: center; }
+.hero-eyebrow { font-size: 12px; line-height: 1.8; color: #e5c6bd; margin-bottom: 24px; font-weight: 600; }
+.hero-copy h1 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.12; font-weight: 600; letter-spacing: -1.6px; margin-bottom: 24px; }
+.hero-copy :deep(h1 span) { color: #f4bda7; }
+.hero-description { font-size: 16px; line-height: 1.9; color: #efdad3; margin-bottom: 28px; }
+.hero-example-link { display: inline-flex; align-items: center; gap: 12px; border: 1px solid #8a6860; padding: 12px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: background .2s; }
+.hero-example-link:hover { background: #ffffff12; }
+.hero-topics { display: flex; flex-wrap: wrap; gap: 12px 20px; border-top: 1px solid #ffffff26; margin-top: 32px; padding-top: 20px; font-size: 11px; color: #e5c6bd; }
+.hero-media { position: relative; min-height: 550px; }
+.hotel-photo { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+.hero-charts { position: absolute; bottom: 24px; left: 24px; right: 24px; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 16px 40px #22120f40; }
+.hero-charts > img { padding: 8px; }
+.customer-strip { display: flex; align-items: center; justify-content: space-evenly; gap: 36px; padding: 32px 12px; margin-bottom: 48px; border-bottom: 1px solid #ece5e1; }
+.customer-strip > img { min-width: 0; }
+.section-heading { font-size: clamp(26px, 3vw, 36px); line-height: 1.25; letter-spacing: -.7px; font-weight: 600; }
+.benefit-card { padding: 28px; border: 1px solid #eee4df; border-radius: 20px; background: #faf7f5; }
+.review-card { padding: 28px; border: 1px solid #e5e7eb; border-radius: 20px; }
+.final-invitation { position: relative; overflow: hidden; padding: 48px; border-radius: 24px; background: #a81800; color: white; margin: 0 0 64px; }
+.final-invitation::before { content: ''; position: absolute; width: 500px; height: 500px; right: -180px; top: -230px; border: 70px solid #ffffff0d; border-radius: 50%; }
+@media (max-width: 1023px) {
+  .hotel-hero { grid-template-columns: 1fr; }
+  .hero-copy { padding: 36px; }
+  .hero-copy h1 { font-size: 40px; max-width: 650px; }
+  .hero-media { min-height: 420px; }
+  .hotel-photo { object-position: center 55%; }
+  .hero-charts { max-width: 600px; margin: auto; }
+}
+@media (max-width: 639px) {
+  .hotel-hero { margin-top: 16px; border-radius: 18px; }
+  .hero-copy { padding: 28px 24px; }
+  .hero-copy h1 { font-size: 34px; letter-spacing: -1px; }
+  .hero-description { font-size: 15px; }
+  .hero-topics { gap: 12px; }
+  .hero-media { min-height: 340px; }
+  .hero-charts { left: 12px; right: 12px; bottom: 12px; }
+  .customer-strip { flex-direction: column; gap: 20px; text-align: center; margin-bottom: 40px; padding: 28px 0; }
+  .customer-strip > p { max-width: 280px; }
+  .final-invitation { padding: 32px 24px; }
+}
 </style>

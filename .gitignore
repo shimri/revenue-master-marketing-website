@@ -1,6 +1,8 @@
 # Nuxt dev/build outputs
 .output
 .data
+.env.local
+functions/.secret-*
 .nuxt
 .nitro
 .cache

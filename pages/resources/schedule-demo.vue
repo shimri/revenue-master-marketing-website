@@ -1,233 +1,70 @@
 <script setup>
-import icon1 from '@/assets/img/product/icon1.svg';
-const { t } = useI18n();
-import countries from '@/helpers/countries.json';
-const config = useRuntimeConfig();
+import { requestMessage, trialMessageLimit } from '~/helpers/trial-request.mjs';
+const { t, tm, rt } = useI18n();
 const route = useRoute();
-
-
-useSeoMeta({
-    title: t('SEO.scheduleDemoTitle'),
-    ogTitle: t('SEO.scheduleDemoTitle'),
-    description: t('SEO.scheduleDemoDescription'),
-    ogDescription: t('SEO.scheduleDemoDescription'),
-    ogUrl: config.public.urlWebsite + route.path,
-    keywords: t('SEO.scheduleDemoKeywords'),
-  });
-
-const featuresList = ref([
-  { icon: icon1, text: t('schedule.feature1') },
-  { icon: icon1, text: t('schedule.feature2')},
-  { icon: icon1, text: t('schedule.feature3')},
-  { icon: icon1, text: t('schedule.feature4')},
-]);
-
-
-const formData = ref({
-    businessEmail: '',
-    country: '',
-    preferredLanguage: '',
-    numberOfRooms: '',
-    pms: '',
-    phoneNumber: ''
-});
-
-const errors = ref({
-    businessEmail: '',
-    country: '',
-    preferredLanguage: '',
-    numberOfRooms: '',
-});
-
-const validateEmail = (email) => {
-  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return re.test(email);
-};
-
-const validateForm = () => {
-    let isValid = true;
-    if (!formData.value.businessEmail) {
-        errors.value.businessEmail = t('businessEmailRequired');
-        isValid = false;
-    } else if (!validateEmail(formData.value.businessEmail)) {
-        errors.value.businessEmail = t('invalidEmail');
-        isValid = false;
-    } else {
-        errors.value.businessEmail = '';
-    }
-
-    if (!formData.value.country) {
-        errors.value.country = t('countryRequired');
-        isValid = false;
-    } else {
-        errors.value.country = '';
-    }
-
-    if (!formData.value.preferredLanguage) {
-        errors.value.preferredLanguage = t('preferredLanguageRequired');
-        isValid = false;
-    } else {
-        errors.value.preferredLanguage = '';
-    }
-
-    if (!formData.value.numberOfRooms) {
-        errors.value.numberOfRooms = t('numberOfRoomsRequired');
-        isValid = false;
-    } else {
-        errors.value.numberOfRooms = '';
-    }
-
-  return isValid;
-};
-
-const preferredLanguages = [
-    {name: t('english'), value: 'en'},
-    {name: t('portuguese'), value: 'pt'},
-]
-
-const submitForm = () => {
-  if (validateForm()) {
-    const email = formData.value.businessEmail;
-    const country = formData.value.country;
-    const preferredLanguage = formData.value.preferredLanguage;
-    const numberOfRooms = formData.value.numberOfRooms;
-    const pms = formData.value.pms;
-    const phoneNumber = formData.value.phoneNumber;
-
-    // Access the destination email from the environment variables
-    const destinationEmail = config.public.mailtoEmail;
-
-    // Build the mailto URL
-    const mailtoLink = `mailto:${destinationEmail}?subject=Demo%20Request&body=Business%20Email:%20${encodeURIComponent(email)}%0ACountry:%20${encodeURIComponent(country)}%0APreferred%20Language:%20${encodeURIComponent(preferredLanguage)}%0ANumber%20of%20Rooms:%20${encodeURIComponent(numberOfRooms)}%0APMS:%20${encodeURIComponent(pms)}%0APhone%20Number:%20${encodeURIComponent(phoneNumber)}`;
-
-    // Open the mail app with the pre-filled email content
-    window.open(mailtoLink, '_blank');
+const config = useRuntimeConfig();
+const localePath = useLocalePath();
+const hydrated = ref(false);
+onMounted(() => { hydrated.value = true; });
+const isTrial = computed(() => hydrated.value && route.query.intent === 'trial');
+const copyKey = (key) => isTrial.value ? `trial.${key}` : `pmReview.demo.${key}`;
+useSeoMeta({ title: t('SEO.scheduleDemoTitle'), description: t('SEO.scheduleDemoDescription'), ogTitle: t('SEO.scheduleDemoTitle'), ogDescription: t('SEO.scheduleDemoDescription'), ogUrl: config.public.urlWebsite + route.path });
+const localPreview = import.meta.dev;
+const form = ref(null);
+const formData = reactive({ name: '', email: '', hotel: '', message: '', consent: false, website: '' });
+const sending = ref(false);
+const saved = ref(false);
+const error = ref('');
+watch(() => route.query.intent, () => { saved.value = false; error.value = ''; });
+async function submitForm() {
+  if (sending.value || !form.value.reportValidity()) return;
+  sending.value = true;
+  error.value = '';
+  try {
+    await $fetch('/api/demo-requests', { method: 'POST', body: { ...formData, message: requestMessage(formData.message, isTrial.value) } });
+    saved.value = true;
+  } catch {
+    error.value = t('pmReview.demo.error');
+  } finally {
+    sending.value = false;
   }
-};
-
-// Watchers for dynamic error clearing
-watch(formData.value, (newValue) => {
-    if (newValue.businessEmail) {
-        if (validateEmail(newValue.businessEmail)) {
-            errors.value.businessEmail = '';
-        } else {
-            errors.value.businessEmail = t('invalidEmail');
-        }
-    }
-    if (newValue.country) errors.value.country = '';
-    if (newValue.preferredLanguage) errors.value.preferredLanguage = '';
-    if (newValue.numberOfRooms) errors.value.numberOfRooms = '';
-}, { deep: true });
-
-// Computed properties for reactive v-html content
-const subTitle = computed(() => t('schedule.subTitle'));
-const DiscoverHowRevenueMasterCanRevolutionizeYourBusiness = computed(() => t('schedule.DiscoverHowRevenueMasterCanRevolutionizeYourBusiness'));
-
+}
 </script>
 
 <template>
-    <section class="flex flex-col justify-center pt-10 xl:pt-0 mb-20 md:mb-0">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-            <div class="flex flex-col gap-5">
-                <h1 class="text-size-5 font-medium text-primary-1000 text-center md:text-start">{{ $t('schedule.scheduleYourDemo').toUpperCase() }} </h1>
-                <div class="text-size-1 font-medium text-center md:text-start" v-html="subTitle"></div>
-                <hr class="border-primary-1000 border">
-                <div class="flex flex-grow">
-                    <ul class="list-none space-y-8">
-                        <li v-for="feature in featuresList" :key="feature.text" class="flex items-center gap-2">
-                            <img :src="icon1" alt="icon">
-                            <span class="text-size-6 !leading-6" v-html="feature.text"/>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="flex justify-center">
-                <img src="@/assets/img/schedule/img_1.png" alt="img">
-            </div>
+  <section class="grid md:grid-cols-2 gap-10 pt-8 mb-16 md:pt-12 items-start">
+    <div>
+      <p class="text-sm font-semibold text-primary-1000 mb-4">{{ $t(isTrial ? 'trial.cta' : 'home.scheduleDemo') }}</p>
+      <h1 class="text-3xl md:text-4xl leading-tight font-semibold mb-6">{{ $t(copyKey('title')) }}</h1>
+      <p class="text-lg leading-8 text-secondary mb-8">{{ $t(copyKey('description')) }}</p>
+      <p v-if="isTrial" class="text-base leading-7 text-secondary mb-6">{{ $t('trial.eligibility') }} <NuxtLink :to="localePath({ name: 'resources-schedule-demo' })" class="text-primary-1000 underline">{{ $t('trial.demoAlternative') }}</NuxtLink></p>
+      <h2 class="text-lg font-semibold mb-4">{{ $t('pmReview.demo.whatTitle') }}</h2>
+      <ul class="space-y-3 mb-8">
+        <li v-for="(topic, index) in tm('pmReview.demo.topics')" :key="index" class="flex gap-3 text-base leading-7"><span aria-hidden="true" class="text-primary-1000">✓</span>{{ rt(topic) }}</li>
+      </ul>
+      <h2 class="text-lg font-semibold mb-3">{{ $t('pmReview.demo.nextTitle') }}</h2>
+      <p class="text-base leading-7 text-secondary">{{ $t(copyKey('nextDescription')) }}</p>
+    </div>
+    <div class="card p-6 md:p-8">
+      <p v-if="localPreview" class="rounded-lg bg-gray-100 p-3 text-sm leading-6 text-secondary mb-6">{{ $t('pmReview.demo.preview') }}</p>
+      <div v-if="saved" role="status" class="py-8">
+        <h2 class="text-2xl font-semibold text-primary-1000 mb-4">{{ $t('pmReview.demo.savedTitle') }}</h2>
+        <p class="text-base leading-7 text-secondary">{{ $t(copyKey('savedDescription')) }}</p>
+      </div>
+      <form v-else ref="form" @submit.prevent="submitForm">
+        <h2 class="text-2xl font-semibold mb-6">{{ $t(copyKey('formTitle')) }}</h2>
+        <div class="hidden" aria-hidden="true"><label for="demo-website">Website</label><input id="demo-website" v-model="formData.website" type="text" tabindex="-1" autocomplete="off" /></div>
+        <div v-for="field in ['name', 'email', 'hotel']" :key="field" class="mb-5">
+          <label :for="`demo-${field}`" class="block text-sm font-semibold mb-2">{{ $t(`pmReview.demo.${field}`) }} <span aria-hidden="true">*</span></label>
+          <input :id="`demo-${field}`" v-model="formData[field]" :type="field === 'email' ? 'email' : 'text'" :autocomplete="field === 'name' ? 'name' : field === 'email' ? 'email' : 'organization'" required :maxlength="field === 'email' ? 254 : 120" class="w-full border border-gray-300 rounded-lg p-3 text-base focus:outline-primary-1000" />
         </div>
-    </section>
-    <section class="schedule-form p-5 sm:p-20 flex flex-col gap-16 mb-20">
-        <img class="h-16" src="@/assets/img/schedule_demo/img_1.svg" alt="image">
-        <div class="max-w-[50rem] self-center text-center">
-            <h1 class="text-size-1 font-medium" v-html="DiscoverHowRevenueMasterCanRevolutionizeYourBusiness"/>
-        </div>
-        <form class="mx-auto">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div class="flex flex-col space-y-3">
-                    <label for="businessEmail" class="text-size-6">{{$t('schedule.businessEmail')}}<span class="text-primary-1000 font-bold">*</span></label>
-                    <input 
-                        v-model="formData.businessEmail" 
-                        type="text" 
-                        id="businessEmail" 
-                        class="border border-gray-300 rounded px-4 py-2 text-secondary focus:outline-none"
-                        :class="{'border-primary-1000': errors.businessEmail}" 
-                        :placeholder="$t('insertBusinessEmail')"
-                    />
-                    <span v-if="errors.businessEmail" class="text-primary-1000 text-size-8">{{ errors.businessEmail }}</span>
-                </div>
-                <div class="flex flex-col space-y-3">
-                    <label for="country" class="text-size-6">{{$t('schedule.country')}}<span class="text-primary-1000 font-bold">*</span></label>
-                    <DropdownComponent
-                        v-model="formData.country"
-                        :options="countries.map(country => country.name)" 
-                        :placeholder="$t('pleaseSelect')"
-                        :errors="errors.country"
-                    />
-                    <span v-if="errors.country" class="text-primary-1000 text-size-8">{{ errors.country }}</span>
-                </div>
-                <div class="flex flex-col space-y-3">
-                    <label for="preferredLanguage" class="text-size-6">{{$t('schedule.preferredLanguage')}}<span class="text-primary-1000 font-bold">*</span></label>
-                    <DropdownComponent 
-                        v-model="formData.preferredLanguage"
-                        :options="preferredLanguages.map(lang => lang.name)" 
-                        :placeholder="$t('pleaseSelect')"
-                        :errors="errors.preferredLanguage"
-                    />
-                    <span v-if="errors.preferredLanguage" class="text-primary-1000 text-size-8">{{ errors.preferredLanguage }}</span>
-                </div>
-                <div class="flex flex-col space-y-3">
-                    <label for="numberOfRooms" class="text-size-6">{{$t('schedule.numberOfRooms')}}<span class="text-primary-1000 font-bold">*</span></label>
-                    <input 
-                        v-model="formData.numberOfRooms" 
-                        type="text" 
-                        id="numberOfRooms" 
-                        class="border border-gray-300 rounded px-4 py-2 text-secondary focus:outline-none"
-                        :class="{'border-primary-1000': errors.numberOfRooms}" 
-                        :placeholder="$t('insertNumberOfRooms')"
-                    />
-                    <span v-if="errors.numberOfRooms" class="text-primary-1000 text-size-8">{{ errors.numberOfRooms }}</span>
-                </div>
-                <div class="flex flex-col space-y-3">
-                    <label for="pms" class="text-size-6">{{$t('schedule.pms')}}</label>
-                    <input 
-                        v-model="formData.pms" 
-                        type="text" 
-                        id="pms" 
-                        class="border border-gray-300 rounded px-4 py-2 text-secondary focus:outline-none"
-                        :placeholder="$t('schedule.insertPMS')"
-                    />
-                </div>
-                <div class="flex flex-col space-y-3">
-                    <label for="phoneNumber" class="text-size-6">{{$t('schedule.phoneNumber')}}</label>
-                    <input 
-                        v-model="formData.phoneNumber" 
-                        type="text" 
-                        id="phoneNumber" 
-                        class="border border-gray-300 rounded px-4 py-2 text-secondary focus:outline-none" 
-                        :placeholder="$t('insertPhoneNumber')"
-                    />
-                </div>
-            </div>
-            <p class="text-secondary text-size-6 mt-10 max-w-[60rem]">{{ $t('schedule.agree') }}<span class="text-primary-1000 font-bold">*</span></p>
-            <ButtonComponent class="!w-full mt-10" @handleClick="submitForm">{{$t('submit')}}</ButtonComponent>
-        </form>
-    </section>
+        <label for="demo-message" class="block text-sm font-semibold mb-2">{{ $t('pmReview.demo.message') }}</label>
+        <textarea id="demo-message" v-model="formData.message" rows="3" :maxlength="isTrial ? trialMessageLimit : 1000" class="w-full border border-gray-300 rounded-lg p-3 text-base focus:outline-primary-1000 mb-5" />
+        <label class="flex gap-3 text-sm leading-6 mb-6"><input v-model="formData.consent" type="checkbox" required class="mt-1" />{{ $t('pmReview.demo.consent') }}</label>
+        <p v-if="error" role="alert" class="text-sm leading-6 text-primary-1000 mb-4">{{ error }}</p>
+        <ButtonComponent type="submit" :disabled="sending" class="w-full disabled:opacity-60">{{ $t(sending ? 'pmReview.demo.sending' : copyKey('submit')) }}</ButtonComponent>
+      </form>
+      <p class="text-sm leading-6 text-secondary mt-6">{{ $t('pmReview.demo.emailAlternative') }} <a :href="`mailto:${config.public.mailtoEmail}`" class="text-primary-1000 underline">{{ config.public.mailtoEmail }}</a></p>
+    </div>
+  </section>
 </template>
-
-<style scoped>
-.schedule-form {
-    border-radius: 30px;
-    background: var(--Gray-White, #FFF);
-    box-shadow: 0px 4px 30px 0px rgba(0, 0, 0, 0.08);
-}
-</style>

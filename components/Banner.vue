@@ -23,7 +23,7 @@ watch(searchTerm, (string) => {
           <img class="h-10" src="@/assets/img/blog/img_1.png" alt="img">
           <h1 class="text-size-1 text-white font-bold text-center">{{ title }}</h1>
         </div>
-        <div class="absolute -bottom-5">
+        <div class="absolute -bottom-5 left-4 right-4 max-w-[40rem] mx-auto">
           <SearchInput v-model="searchTerm"/>
         </div>
     </div>

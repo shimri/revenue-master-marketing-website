@@ -47,7 +47,7 @@ export default defineNuxtConfig({
     async 'nitro:config'(nitroConfig) {
       if (nitroConfig && nitroConfig.prerender && Array.isArray(nitroConfig.prerender.routes)) {
         const routes = await getRoutes();
-        nitroConfig.prerender.routes.push(...routes);
+        nitroConfig.prerender.routes.push(...routes, '/integrations/cloudbeds');
       }
     }
   },
@@ -57,6 +57,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
+      htmlAttrs: { lang: 'en' },
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
       link: [
@@ -70,6 +71,8 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    resendApiKey: '',
+    resendFromEmail: '',
     // Keys within public are also exposed client-side
     public: {
       urlWebsite: process.env.URL_WEBSITE,
@@ -102,6 +105,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    detectBrowserLanguage: false,
     locales: [
       {
         code: 'en',

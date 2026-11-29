@@ -6,6 +6,7 @@ import axios from 'axios';
 
 const { t } = useI18n();
 const config = useRuntimeConfig(); 
+const currentYear = new Date().getFullYear();
 const email = ref('');
 const staticPages = ref([]); // To store fetched static pages
 
@@ -110,7 +111,7 @@ const redirectToMailChimp = () => {
                     <!-- Newsletter form remains unchanged -->
                     <div class="w-full">
                         <h4 class="text-white text-start font-bold mb-3">{{$t('subscribeToOurNewsletter')}}</h4>
-                        <form class="relative flex items-center">
+                        <form class="relative flex items-center" @submit.prevent="redirectToMailChimp">
                             <input 
                                 type="email" 
                                 v-model="email"
@@ -118,9 +119,9 @@ const redirectToMailChimp = () => {
                                 class="w-full p-2 rounded focus:outline-none pr-20"
                                 required
                             >
-                            <ButtonComponent type="submit" class="absolute right-2 h-7 !py-0 !w-auto" @handle-click="redirectToMailChimp">
+                            <button type="submit" class="bg-primary-1000 hover:bg-primary-900 text-white py-2 px-4 rounded-lg min-w-44 max w-full sm:w-auto text-size-7 absolute right-2 h-7 !py-0 !w-auto">
                                 {{ $t('submit') }}
-                            </ButtonComponent>
+                            </button>
                         </form>
                     </div> 
                     <div class="flex flex-wrap justify-between mt-8">
@@ -150,7 +151,7 @@ const redirectToMailChimp = () => {
                         </NuxtLink>
                     </li>
                 </ul>
-                <p class="text-gray-300 text-xs sm:text-sm md:text-base self-center">{{$t('allRightsReserved')}}</p>
+                <p class="text-gray-300 text-xs sm:text-sm md:text-base self-center">{{$t('allRightsReserved', { year: currentYear })}}</p>
             </div>
         </div>
     </footer>

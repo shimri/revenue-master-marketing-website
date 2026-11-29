@@ -1,5 +1,6 @@
 <script setup>
   const props = defineProps({
+    type: { type: String, default: 'button' },
     bgColor: {
       type: String,
       default: 'bg-primary-1000'
@@ -21,15 +22,15 @@
   }
 
   const computedClasses = computed(() => {
-    return `${props.bgColor} ${props.hoverBgColor} ${props.textColor} py-2 px-4 rounded-lg min-w-44 max w-full sm:w-auto text-size-7`
+    return `${props.bgColor} ${props.hoverBgColor} ${props.textColor} py-3 px-5 rounded-lg min-w-44 max w-full sm:w-auto text-sm font-semibold`
   })
 </script>
 
 <template>
   <button
-    id="button-component"
+    :type="props.type"
     :class="computedClasses"
-    @click.prevent="handleClick"
+    @click="handleClick"
   >
     <slot></slot>
   </button>
