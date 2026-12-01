@@ -47,7 +47,7 @@ export default defineNuxtConfig({
     async 'nitro:config'(nitroConfig) {
       if (nitroConfig && nitroConfig.prerender && Array.isArray(nitroConfig.prerender.routes)) {
         const routes = await getRoutes();
-        nitroConfig.prerender.routes.push(...routes, '/integrations/cloudbeds');
+        nitroConfig.prerender.routes.push(...routes, '/integrations/cloudbeds', '/integrations/minihotel');
       }
     }
   },
