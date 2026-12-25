@@ -123,6 +123,15 @@
   "privacyPolicy": "Privacy Policy",
   "termsConditions": "Terms Conditions",
   "cookiePolicy": "Cookie Policy",
+  "cookieNotice": {
+    "title": "Cookies on this site",
+    "info": "We use only the browser storage this site needs to work. No analytics, no advertising.",
+    "ask": "We always use the browser storage this site needs to work. With your permission, we also use analytics to learn which pages help visitors. Nothing optional loads unless you accept.",
+    "ok": "OK",
+    "decline": "Decline",
+    "accept": "Accept",
+    "settings": "Cookie settings"
+  },
   "unleashYourRevenuePotencial": "Price Smarter, Grow Faster.",
   "language": "Language",
   "subscribeToOurNewsletter": "Subscribe to our newsletter",

@@ -5,6 +5,7 @@ import { useRuntimeConfig } from '#app'; // For accessing environment variables
 import axios from 'axios';
 
 const { t } = useI18n();
+const { open: openCookieNotice } = useCookieNotice();
 const config = useRuntimeConfig(); 
 const currentYear = new Date().getFullYear();
 const email = ref('');
@@ -149,6 +150,11 @@ const redirectToMailChimp = () => {
                         <NuxtLink :to="`/static/${item.routeName.params.id}`" class="text-xs sm:text-sm md:text-base text-white font-bold">
                             {{ item.title }}
                         </NuxtLink>
+                    </li>
+                    <li>
+                        <button type="button" class="text-xs sm:text-sm md:text-base text-white font-bold" @click="openCookieNotice">
+                            {{ $t('cookieNotice.settings') }}
+                        </button>
                     </li>
                 </ul>
                 <p class="text-gray-300 text-xs sm:text-sm md:text-base self-center">{{$t('allRightsReserved', { year: currentYear })}}</p>
