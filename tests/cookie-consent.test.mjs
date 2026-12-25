@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createConsent, CONSENT_KEY, CONSENT_MAX_AGE_MS } from '../helpers/cookie-consent.mjs';
-import { optionalTools } from '../helpers/optional-tools.mjs';
+import { optionalTools, toolsFor, POSTHOG_PROJECT_KEY } from '../helpers/optional-tools.mjs';
 import { legalPages } from '../helpers/legal-pages.mjs';
 
 const memory = () => {
@@ -96,12 +96,29 @@ test('broken or blocked storage counts as no consent, and the choice holds for t
   assert.deepEqual(log, []);
 });
 
-test('no optional tool runs today, and the policy says the same', () => {
+test('without a PostHog project key there is no optional tool, so the notice only informs', () => {
+  assert.equal(POSTHOG_PROJECT_KEY, '');
   assert.deepEqual(optionalTools, []);
+  assert.deepEqual(toolsFor(''), []);
+});
+
+test('with a key, PostHog is the one optional tool and waits for a yes', () => {
+  const tools = toolsFor('phc_x');
+  assert.deepEqual(tools.map((tool) => tool.id), ['posthog']);
+  const consent = createConsent({ tools });
+  assert.equal(consent.asksForChoice, true);
+  assert.equal(consent.choice(), null);
+});
+
+test('the policies name the analytics tool and say it loads only after a yes', () => {
   const policy = legalPages.pimLHCTRWtVzY4pSIhfAP.html;
   assert.match(policy, /does not set analytics, advertising or tracking cookies/);
+  assert.match(policy, /Usage analytics, only if you accept/);
+  assert.match(policy, /PostHog/);
+  assert.match(policy, /does not load unless you accept/);
   assert.match(policy, /Cookie settings/);
   assert.doesNotMatch(policy, /Google Fonts/);
+  assert.match(legalPages['42yf2GbGgfrnnOrLAznF04'].html, /PostHog/);
 });
 
 test('fonts are served by the site, not by Google', () => {
