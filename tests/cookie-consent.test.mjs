@@ -97,9 +97,12 @@ test('broken or blocked storage counts as no consent, and the choice holds for t
 });
 
 test('without a PostHog project key there is no optional tool, so the notice only informs', () => {
-  assert.equal(POSTHOG_PROJECT_KEY, '');
-  assert.deepEqual(optionalTools, []);
   assert.deepEqual(toolsFor(''), []);
+  assert.deepEqual(optionalTools.map((tool) => tool.id), POSTHOG_PROJECT_KEY ? ['posthog'] : []);
+});
+
+test('the key in this public file is a public project key, never a personal one', () => {
+  assert.match(POSTHOG_PROJECT_KEY, /^(phc_\w+)?$/);
 });
 
 test('with a key, PostHog is the one optional tool and waits for a yes', () => {

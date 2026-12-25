@@ -5,7 +5,7 @@ import { createUsageAnalytics } from './usage-analytics.mjs';
  * While it is empty nothing is measured and the notice only informs.
  * Before filling it in, switch on cookieless tracking in the PostHog project's settings, or PostHog drops the events.
  */
-export const POSTHOG_PROJECT_KEY = '';
+export const POSTHOG_PROJECT_KEY = 'phc_nJkH8eiqRPP3sncQKr2a4JJ9hLngwy384CS5g9g3JU4T';
 
 /** @param {string} key */
 export const toolsFor = (key) => (key ? [createUsageAnalytics({
