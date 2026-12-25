@@ -10,4 +10,5 @@ useSeoMeta({ keywords: t('SEO.defaultKeywords'), ogImage: config.public.urlWebsi
   <AppHeader />
   <main id="main_wrapper" class="container pt-20 px-6 md:px-8"><slot /></main>
   <AppFooter />
+  <CookieNotice />
 </template>
