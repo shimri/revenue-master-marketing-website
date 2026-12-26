@@ -30,11 +30,13 @@ const { data: testimonials } = await useAsyncData('home-testimonials', async () 
     <h1 v-html="$t('home.intro')" />
     <p class="hero-description">{{ $t('home.subIntro') }}</p>
     <div class="flex flex-wrap gap-3">
-      <ButtonComponent @handle-click="$router.push({ path: localePath({ name: 'resources-schedule-demo' }), query: { intent: 'trial' } })">{{ $t('trial.cta') }}</ButtonComponent>
+      <DemoHotelButton />
+      <NuxtLink :to="{ path: localePath({ name: 'resources-schedule-demo' }), query: { intent: 'trial' } }" class="hero-example-link">{{ $t('trial.cta') }}</NuxtLink>
       <NuxtLink :to="localePath({ name: 'resources-schedule-demo' })" class="hero-example-link">{{ $t('home.scheduleDemo') }}</NuxtLink>
       <NuxtLink :to="{ path: localePath({ name: 'index' }), hash: '#morning-review' }" class="hero-example-link">{{ $t('pmReview.showExample') }} <span aria-hidden="true">↗</span></NuxtLink>
     </div>
-      <p class="text-sm leading-6 mt-4 text-white">{{ $t('trial.eligibility') }}</p>
+      <p class="text-sm leading-6 mt-4 text-white">{{ $t('demoHotel.note') }}</p>
+      <p class="text-sm leading-6 mt-2 text-white">{{ $t('trial.eligibility') }}</p>
       <div class="hero-topics" aria-label="Hotel planning tools">
         <span>{{ $t('design.hero.reports') }}</span>
         <span>{{ $t('design.hero.rates') }}</span>
