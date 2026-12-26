@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createConsent, CONSENT_KEY, CONSENT_MAX_AGE_MS } from '../helpers/cookie-consent.mjs';
+import { createConsent, CONSENT_KEY, CONSENT_MAX_AGE_MS, POLICY_VERSION } from '../helpers/cookie-consent.mjs';
 import { optionalTools, toolsFor, POSTHOG_PROJECT_KEY } from '../helpers/optional-tools.mjs';
+import { sendChoice } from '../helpers/send-choice.mjs';
 import { legalPages } from '../helpers/legal-pages.mjs';
 
 const memory = () => {
@@ -135,4 +136,82 @@ test('decline and accept get the same button, and settings can be reopened from 
   const classes = [...notice.matchAll(/<button[^>]*:class="choiceButton"[^>]*data-choice="(\w+)"/g)].map(m => m[1]);
   assert.deepEqual(classes, ['decline', 'accept']);
   assert.match(readFileSync(new URL('../components/AppFooter.vue', import.meta.url), 'utf8'), /cookieNotice\.settings/);
+});
+
+const at = Date.parse('2026-12-26T14:08:00.000Z');
+const settle = () => new Promise((done) => setTimeout(done));
+const recording = (answers = []) => {
+  const storage = memory();
+  const sent = [];
+  let n = 0;
+  const send = async (choice) => { sent.push(choice); return (answers.shift() ?? (() => true))(); };
+  const make = () => createConsent({ tools: [tool('stats', [])], storage, now: () => at, newId: () => `id-${++n}`, send });
+  return { storage, sent, make, kept: () => JSON.parse(storage.getItem(CONSENT_KEY)) };
+};
+
+test('each choice goes to our server once, with a number of its own and nothing about the visitor', async () => {
+  const { sent, make, kept } = recording();
+  const consent = make();
+  consent.decide(true);
+  await settle();
+  consent.decide(false);
+  await settle();
+  const record = { policyVersion: POLICY_VERSION, chosenAt: '2026-12-26T14:08:00.000Z' };
+  assert.deepEqual(sent, [{ id: 'id-1', accepted: true, ...record }, { id: 'id-2', accepted: false, ...record }]);
+  assert.deepEqual(kept(), { accepted: false, tools: ['stats'], at, id: 'id-2', policyVersion: POLICY_VERSION });
+  await make().sendUnsent();
+  assert.equal(sent.length, 2);
+});
+
+test('a choice that did not arrive holds for the visitor, and goes again on the next page load', async () => {
+  for (const fail of [() => false, () => { throw new Error('offline'); }]) {
+    const { sent, make, kept } = recording([fail]);
+    const consent = make();
+    consent.decide(false);
+    await settle();
+    assert.equal(consent.choice(), false);
+    assert.equal(kept().unsent, true);
+    await make().sendUnsent();
+    assert.deepEqual(sent[1], sent[0]);
+    assert.equal(kept().unsent, undefined);
+  }
+});
+
+test('nothing is sent before a choice, for a notice that only informs, or for a choice from before the record', async () => {
+  const { storage, sent, make } = recording();
+  await make().sendUnsent();
+  make().acknowledge();
+  await make().sendUnsent();
+  storage.setItem(CONSENT_KEY, JSON.stringify({ accepted: true, tools: ['stats'], at }));
+  await make().sendUnsent();
+  assert.deepEqual(sent, []);
+});
+
+test('only the real website sends choices, without cookies, and it can finish while the page reloads', async () => {
+  const calls = [];
+  const fetch = async (...call) => { calls.push(call); return { ok: true }; };
+  const choice = { id: 'id-1', accepted: true, policyVersion: POLICY_VERSION, chosenAt: '2026-12-26T14:08:00.000Z' };
+  assert.equal(await sendChoice(choice, { hostname: 'localhost', fetch }), false);
+  assert.equal(await sendChoice(choice, { hostname: 'revenuemaster-marketing.web.app', fetch }), false);
+  assert.deepEqual(calls, []);
+  assert.equal(await sendChoice(choice, { hostname: 'get.revenuemaster.io', fetch }), true);
+  const [[url, { body, ...options }]] = calls;
+  assert.equal(url, 'https://api.revenuemaster.io/api/cookie-choices');
+  assert.deepEqual(options, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', keepalive: true });
+  assert.deepEqual(JSON.parse(body), { ...choice, site: 'website' });
+});
+
+test('the version in the record is the date of the published policy, which describes the record', () => {
+  const policy = legalPages.pimLHCTRWtVzY4pSIhfAP.html;
+  const date = new Date(`${POLICY_VERSION}T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+  assert.ok(policy.includes(`Last updated: ${date}<`));
+  assert.match(policy, /a record of each choice on our server/);
+  assert.match(policy, /24 months/);
+  assert.match(legalPages['42yf2GbGgfrnnOrLAznF04'].html, /record of each choice in the cookie notice/);
+});
+
+test('the notice sends an unsent choice on each page load', () => {
+  const composable = readFileSync(new URL('../composables/useCookieNotice.js', import.meta.url), 'utf8');
+  assert.match(composable, /send: sendChoice/);
+  assert.match(composable, /start\(\) \{[^}]*sendUnsent\(\)/);
 });

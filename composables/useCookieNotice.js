@@ -1,5 +1,6 @@
 import { createConsent } from '~/helpers/cookie-consent.mjs'
 import { optionalTools } from '~/helpers/optional-tools.mjs'
+import { sendChoice } from '~/helpers/send-choice.mjs'
 
 let consent = null
 
@@ -8,7 +9,7 @@ function getConsent() {
   if (!consent) {
     let storage = null
     try { storage = window.localStorage } catch { /* storage is blocked */ }
-    consent = createConsent({ tools: optionalTools, storage })
+    consent = createConsent({ tools: optionalTools, storage, send: sendChoice })
   }
   return consent
 }
@@ -25,6 +26,7 @@ export function useCookieNotice() {
     asksForChoice: optionalTools.length > 0,
     start() {
       getConsent().apply()
+      getConsent().sendUnsent()
       isOpen.value = getConsent().needsNotice()
     },
     open() {
