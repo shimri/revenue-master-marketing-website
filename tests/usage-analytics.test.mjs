@@ -1,0 +1,169 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createUsageAnalytics, sitePage } from '../helpers/usage-analytics.mjs';
+import { createConsent } from '../helpers/cookie-consent.mjs';
+
+/** A browser window with only what the tool touches. */
+function fakeWindow(path = '/') {
+  const listeners = new Map();
+  const win = {
+    location: { origin: 'https://get.revenuemaster.io', pathname: path },
+    document: {
+      addEventListener: (name, fn) => listeners.set(name, fn),
+      removeEventListener: (name) => listeners.delete(name),
+    },
+  };
+  return { win, listeners };
+}
+/** Stands in for posthog-js: runs before_send like the real one and keeps what would leave the browser. */
+function fakePostHog(extra = {}) {
+  const sent = [];
+  const client = {
+    init(key, config) { client.key = key; client.config = config; },
+    capture(event, properties = {}) {
+      const result = client.config.before_send({ event, properties: { ...extra, ...properties }, $set: { a: 1 }, $set_once: { b: 1 } });
+      if (result) sent.push(result);
+    },
+  };
+  return { client, sent };
+}
+const element = ({ tag = 'BUTTON', text = '', attributes = {} }) => {
+  const el = { tagName: tag, textContent: text, getAttribute: (name) => attributes[name] ?? null };
+  el.closest = () => el;
+  return el;
+};
+async function start({ path = '/', extra, ...options } = {}) {
+  const { win, listeners } = fakeWindow(path);
+  const { client, sent } = fakePostHog(extra);
+  const usage = createUsageAnalytics({ key: 'phc_x', importClient: async () => client, getWindow: () => win, ...options });
+  await usage.load();
+  return { usage, win, client, sent, click: (target) => listeners.get('click')?.({ target }), listeners };
+}
+
+test('it is set up to store nothing in the browser and to use the EU server', async () => {
+  const { client } = await start();
+  assert.equal(client.config.cookieless_mode, 'always');
+  assert.equal(client.config.person_profiles, 'never');
+  assert.equal(client.config.api_host, 'https://eu.i.posthog.com');
+  for (const off of ['autocapture', 'capture_pageview', 'capture_pageleave', 'capture_performance', 'capture_exceptions', 'capture_heatmaps', 'capture_dead_clicks']) {
+    assert.equal(client.config[off], false, off);
+  }
+  for (const on of ['disable_session_recording', 'disable_surveys', 'disable_external_dependency_loading', 'advanced_disable_flags']) {
+    assert.equal(client.config[on], true, on);
+  }
+});
+
+test('the page that is open when the tool loads is counted, then each new page once', async () => {
+  const { usage, win, sent } = await start({ path: '/product' });
+  usage.trackPage();
+  win.location.pathname = '/solutions';
+  usage.trackPage();
+  usage.trackPage();
+  assert.deepEqual(sent.map((e) => [e.event, e.properties.$pathname]), [['$pageview', '/product'], ['$pageview', '/solutions']]);
+});
+
+test('nothing is counted before the tool is loaded or after it is stopped', async () => {
+  const { win } = fakeWindow('/');
+  const { client, sent } = fakePostHog();
+  const usage = createUsageAnalytics({ key: 'phc_x', importClient: async () => client, getWindow: () => win });
+  usage.trackPage();
+  assert.deepEqual(sent, []);
+  await usage.load();
+  usage.stop();
+  win.location.pathname = '/product';
+  usage.trackPage();
+  assert.equal(sent.length, 1);
+});
+
+test('stopping while the script is still on its way starts nothing', async () => {
+  const { win, listeners } = fakeWindow('/');
+  const { client, sent } = fakePostHog();
+  const usage = createUsageAnalytics({ key: 'phc_x', importClient: async () => client, getWindow: () => win });
+  const loading = usage.load();
+  usage.stop();
+  await loading;
+  assert.deepEqual([sent.length, listeners.size, client.config], [0, 0, undefined]);
+});
+
+test('a script that cannot be fetched never breaks the page', async () => {
+  const { win } = fakeWindow('/');
+  const usage = createUsageAnalytics({ key: 'phc_x', importClient: async () => { throw new Error('blocked'); }, getWindow: () => win });
+  await usage.load();
+  usage.trackPage();
+});
+
+test('a click on a button or link is counted with its text, its kind and the page', async () => {
+  const { sent, click } = await start({ path: '/product' });
+  click(element({ text: '  Request\n a demo ' }));
+  click(element({ tag: 'A', text: 'Read', attributes: { 'aria-label': 'Read the case study' } }));
+  click(element({ tag: 'DIV', text: 'Pricing', attributes: { role: 'tab' } }));
+  assert.deepEqual(sent.slice(1).map((e) => [e.event, e.properties.label, e.properties.kind, e.properties.$pathname]), [
+    ['click', 'Request a demo', 'button', '/product'],
+    ['click', 'Read the case study', 'link', '/product'],
+    ['click', 'Pricing', 'tab', '/product'],
+  ]);
+});
+
+test('a click anywhere else is not counted', async () => {
+  const { sent, click } = await start();
+  click({ closest: () => null });
+  click({});
+  assert.equal(sent.length, 1);
+});
+
+test('text the site cannot vouch for is left out, and the click still counts', async () => {
+  const { sent, click } = await start({ labelOf: (text) => (text === 'Save' ? 'Save' : null) });
+  click(element({ text: 'Dana Levi, room 12' }));
+  assert.equal(sent[1].event, 'click');
+  assert.equal('label' in sent[1].properties, false);
+  assert.doesNotMatch(JSON.stringify(sent), /Dana/);
+});
+
+test('only listed details leave the browser: no query, title, referrer path or profile', async () => {
+  const { sent } = await start({
+    path: '/product',
+    extra: {
+      token: 'phc_x', distinct_id: '$posthog_cookieless', $cookieless_mode: true, $host: 'get.revenuemaster.io',
+      $current_url: 'https://get.revenuemaster.io/product?email=a@b.c', title: 'Secret', $referrer: 'https://x.y/z?q=1',
+      $browser: 'Firefox', something_new: 'x',
+    },
+  });
+  const [event] = sent;
+  assert.equal(event.properties.$current_url, 'https://get.revenuemaster.io/product');
+  assert.equal(event.properties.$browser, 'Firefox');
+  assert.equal(event.properties.$cookieless_mode, true);
+  for (const gone of ['title', '$referrer', 'something_new']) assert.equal(gone in event.properties, false, gone);
+  assert.equal('$set' in event || '$set_once' in event, false);
+});
+
+test('events the library adds by itself are dropped', async () => {
+  const { client, sent } = await start();
+  client.capture('$web_vitals');
+  assert.equal(sent.length, 1);
+});
+
+test('a page that must not be measured sends neither views nor clicks', async () => {
+  const { sent, click } = await start({ path: '/site/hotel', pageOf: (path) => (path.startsWith('/site/') ? null : path) });
+  click(element({ text: 'Book' }));
+  assert.deepEqual(sent, []);
+});
+
+test('site pages keep their public address, without a trailing slash or odd characters', () => {
+  assert.equal(sitePage('/'), '/');
+  assert.equal(sitePage('/product/'), '/product');
+  assert.equal(sitePage('/pt/resources/blog/42yf2GbGgfrnnOrLAznF04'), '/pt/resources/blog/42yf2GbGgfrnnOrLAznF04');
+  assert.equal(sitePage('/a@b.c/x'), '/:other/x');
+});
+
+test('it works as an optional tool: nothing runs before Accept', async () => {
+  const { win } = fakeWindow('/');
+  const { client, sent } = fakePostHog();
+  const usage = createUsageAnalytics({ key: 'phc_x', importClient: async () => client, getWindow: () => win });
+  const consent = createConsent({ tools: [usage] });
+  consent.apply();
+  await new Promise(setImmediate);
+  assert.equal(sent.length, 0);
+  consent.decide(true);
+  await new Promise(setImmediate);
+  assert.equal(sent.length, 1);
+});
