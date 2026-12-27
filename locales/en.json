@@ -856,21 +856,21 @@
     "supportLink": "Setup guide",
     "privacyLink": "Privacy Policy",
     "finalTitle": "Try Revenue Master with your Cloudbeds property",
-    "finalDescription": "Request the three-month free trial or a short demo. We will check your Cloudbeds setup and help you connect."
+    "finalDescription": "Request the 30-day free trial or a short demo. We will check your Cloudbeds setup and help you connect."
   },
   "demoHotel": {
     "cta": "Try the demo hotel",
     "note": "Demo hotel: a 60-room sample hotel with a year of bookings. Create a free account to open it. No connection to your hotel system needed."
   },
   "trial": {
-    "cta": "Request your 3-month free trial",
-    "eligibility": "Free for three months for hotels on a supported hotel system, including Cloudbeds, Mews and MiniHotel, subject to a compatibility check.",
+    "cta": "Request your 30-day free trial",
+    "eligibility": "Free for 30 days for hotels on a supported hotel system, including Cloudbeds, Mews and MiniHotel, subject to a compatibility check.",
     "title": "Try Revenue Master with your hotel",
-    "description": "Tell us about your hotel and your PMS. Our team will check compatibility and contact you about the three-month free trial.",
+    "description": "Tell us about your hotel and your PMS. Our team will check compatibility and contact you about the 30-day free trial.",
     "formTitle": "Request your free trial",
     "submit": "Request your free trial",
     "demoAlternative": "Prefer a demo? Request a walkthrough.",
     "nextDescription": "Your request is emailed to our team. We will confirm compatibility with your hotel system and discuss the next steps with you.",
-    "savedDescription": "Our team will contact you to check your hotel system and discuss your three-month free trial."
+    "savedDescription": "Our team will contact you to check your hotel system and discuss your 30-day free trial."
   }
 }
