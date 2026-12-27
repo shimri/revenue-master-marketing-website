@@ -99,6 +99,7 @@ const changeLocale = (locale) => {
             </template>
         </div>
         <div class="flex flex-col items-center gap-4 py-6">
+            <DemoHotelButton colors="bg-white hover:bg-gray-100 text-primary-1000" />
             <ButtonComponent bg-color="bg-white" text-color="text-primary-1000" hover-bg-color="hover:bg-gray-100" @handle-click="handleNavigation({ name: 'resources-schedule-demo' })">{{ t('home.scheduleDemo') }}</ButtonComponent>
             <a :href="config.public.urlApp" class="text-white underline">{{ t('login') }}</a>
         </div>
