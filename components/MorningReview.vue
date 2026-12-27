@@ -69,8 +69,7 @@ const question = computed(() => t(`pmReview.example.${selected.value}.question`)
   .review-workspace { grid-template-columns: 1fr; }
   .review-questions { padding: 24px; border-right: none; border-bottom: 1px solid #e6ded9; }
   .review-questions > p:last-of-type { margin-bottom: 16px; }
-  .review-questions > div { flex-direction: row; flex-wrap: wrap; }
-  .question-option { padding: 10px 12px; font-size: 12px; }
+  .question-option { width: 100%; min-height: 44px; padding: 10px 14px; }
   .review-conversation { padding: 24px; }
   .window-bar { padding: 12px 16px; }
 }

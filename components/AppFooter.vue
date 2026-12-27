@@ -99,7 +99,7 @@ const redirectToMailChimp = () => {
 
 <template>
     <footer class="bg-tertiary">
-        <div class="container mx-auto py-8 px-4">
+        <div class="container mx-auto py-8 px-4 min-[360px]:px-6 md:px-4">
             <div class="flex flex-wrap justify-between gap-8 md:gap-0">
                 <!-- Footer content remains the same -->
                 <div class="flex flex-col items-center sm:items-start w-full md:w-1/2 gap-8">
@@ -117,10 +117,10 @@ const redirectToMailChimp = () => {
                                 type="email" 
                                 v-model="email"
                                 placeholder="Insert your Email" 
-                                class="w-full p-2 rounded focus:outline-none pr-20"
+                                class="w-full p-2 rounded focus:outline-none pr-28 sm:pr-48"
                                 required
                             >
-                            <button type="submit" class="bg-primary-1000 hover:bg-primary-900 text-white py-2 px-4 rounded-lg min-w-44 max w-full sm:w-auto text-size-7 absolute right-2 h-7 !py-0 !w-auto">
+                            <button type="submit" class="bg-primary-1000 hover:bg-primary-900 text-white px-5 rounded-md sm:rounded-lg sm:min-w-44 text-size-7 absolute right-1 sm:right-2 h-8 sm:h-7">
                                 {{ $t('submit') }}
                             </button>
                         </form>

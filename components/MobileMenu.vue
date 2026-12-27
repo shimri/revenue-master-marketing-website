@@ -61,7 +61,7 @@ const changeLocale = (locale) => {
 <template>
     <div id="menu" :inert="!global.isMobileMenuOpen" :aria-hidden="!global.isMobileMenuOpen" @keydown.esc="global.isMobileMenuOpen = false" class="bg-primary-1000 w-full flex flex-col justify-between fixed top-0 bottom-0 z-20" :class="{'active': global.isMobileMenuOpen}">
         <div class="h-20">
-            <div class="flex flex-wrap items-center justify-between mx-auto p-4 h-full">
+            <div class="flex flex-wrap items-center justify-between mx-auto py-4 px-4 min-[360px]:px-6 md:px-4 h-full">
                 <NuxtLink :to="localePath({name: 'index'})" class="flex items-center cursor-pointer" @click.prevent="handleNavigation({name: 'index'})">
                     <img class="block h-8 w-auto" src="/assets/img/logo_white.svg" alt="Revenue Master">
                 </NuxtLink>
@@ -83,11 +83,11 @@ const changeLocale = (locale) => {
                 <NuxtLink :to="localePath(item.routeName)" v-if="item.routeName" class="text-xl font-bold cursor-pointer" @click.prevent="handleNavigation(item.routeName)">
                     {{ item.title }}
                 </NuxtLink>
-                <button v-else type="button" class="flex relative items-center cursor-pointer" @click="isSubMenuOpen(item)">
+                <button v-else type="button" class="flex relative items-center justify-center w-40 cursor-pointer" @click="isSubMenuOpen(item)">
                     <h2 class="text-xl font-bold cursor-pointer">
                         {{ item.title }}
                     </h2>
-                    <svg class="absolute w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="right: -6rem;">
+                    <svg class="absolute w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="right: -0.5rem;">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>
                 </button>
@@ -98,7 +98,7 @@ const changeLocale = (locale) => {
                 </NuxtLink>
             </template>
         </div>
-        <div class="flex flex-col items-center gap-4 py-6">
+        <div class="flex flex-col items-center gap-4 px-4 min-[360px]:px-6 py-6">
             <DemoHotelButton colors="bg-white hover:bg-gray-100 text-primary-1000" />
             <ButtonComponent bg-color="bg-white" text-color="text-primary-1000" hover-bg-color="hover:bg-gray-100" @handle-click="handleNavigation({ name: 'resources-schedule-demo' })">{{ t('home.scheduleDemo') }}</ButtonComponent>
             <a :href="config.public.urlApp" class="text-white underline">{{ t('login') }}</a>

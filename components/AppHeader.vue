@@ -78,11 +78,11 @@ const changeLocale = (locale) => {
 
 <template>
   <nav :class="['h-20 fixed w-full z-10 top-0 start-0 transition-all bg-white', isScrolled ? 'shadow-lg' : '']" @mouseleave="closeDropdown" @keydown.esc="closeDropdown">
-    <div class="container flex flex-wrap items-center justify-between mx-auto p-4 h-full">
+    <div class="container flex flex-wrap items-center justify-between mx-auto py-4 px-4 min-[360px]:px-6 md:px-4 h-full">
       <div class="flex flex-1 items-center justify-start">
         <div class="flex items-center">
           <NuxtLink :to="localePath({name: 'index'})" exact>
-            <img class="block h-5 sm:h-8 w-auto" src="/assets/img/logo.svg" alt="Revenue Master">
+            <img class="block h-4 min-[360px]:h-5 sm:h-8 w-auto" src="/assets/img/logo.svg" alt="Revenue Master">
           </NuxtLink>
         </div>
         <div class="hidden sm:ml-6 lg:flex space-x-8">

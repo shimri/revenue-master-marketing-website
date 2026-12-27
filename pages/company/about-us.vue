@@ -85,7 +85,7 @@ const whyChooseUs = computed(() => t('aboutUs.whyChooseUs'));
     <section class="flex flex-col justify-center items-center bg-tertiary mb-20 p-12" style="min-height: 550px;">
         <div class="mb-16">
             <h1 class="text-size-6 font-medium text-center text-primary-1000 mb-10">{{$t('aboutUs.brandPrimise').toUpperCase()}}</h1>
-            <div class="text-size-1 font-medium text-center" v-html="revolutionHorizon" />
+            <div class="text-size-1 font-medium text-center text-white" v-html="revolutionHorizon" />
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
             <p class="text-size-6 font-medium text-white max-w-xl">{{ $t('aboutUs.keyDescription1') }}</p>

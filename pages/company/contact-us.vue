@@ -90,7 +90,7 @@ const filteredSocialLinks = computed(() => socialLinks.value.filter(link => link
         <h1 class="text-size-1 text-center font-bold">
             {{ $t('contactUs.connectRevenueMaster') }}
         </h1>
-        <p class="text-size-5 text-secondary font-medium !leading-8 max-w-xl text-center">
+        <p class="text-size-5 text-secondary font-medium !leading-6 lg:!leading-8 max-w-xl text-center">
             {{ $t('contactUs.description') }}
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
@@ -107,7 +107,7 @@ const filteredSocialLinks = computed(() => socialLinks.value.filter(link => link
                             :href="contact.href"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="bg-white hover:bg-primary text-primary-1000 py-2 px-4 rounded-lg min-w-44 max w-full sm:w-auto text-size-7 border border-primary-1000 text-center"
+                            class="bg-white hover:bg-primary text-primary-1000 py-3 lg:py-2 px-4 rounded-lg min-w-44 w-full sm:w-auto text-sm leading-[18px] font-semibold lg:font-normal lg:leading-5 border border-primary-1000 text-center"
                         >{{ contact.buttonLabel }}</a>
                     </div>
                 </template>

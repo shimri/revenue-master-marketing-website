@@ -13,7 +13,7 @@ useSeoMeta({ title: t('SEO.productTitle'), description: t('SEO.productDescriptio
     <p class="text-lg leading-8 text-secondary max-w-2xl">{{ $t('productOverview.description') }}</p>
     <div class="flex flex-wrap items-center gap-5 mt-6">
       <ButtonComponent @handle-click="$router.push({ path: localePath({ name: 'resources-schedule-demo' }), query: { intent: 'trial' } })">{{ $t('trial.cta') }}</ButtonComponent>
-      <NuxtLink :to="localePath({ name: 'resources-schedule-demo' })" class="text-primary-1000 underline">{{ $t('home.scheduleDemo') }}</NuxtLink>
+      <NuxtLink :to="localePath({ name: 'resources-schedule-demo' })" class="w-full sm:w-auto text-center text-primary-1000 underline">{{ $t('home.scheduleDemo') }}</NuxtLink>
     </div>
     <p class="text-sm leading-6 text-secondary mt-4 max-w-2xl">{{ $t('trial.eligibility') }}</p>
   </section>

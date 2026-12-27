@@ -129,7 +129,7 @@ const reserveYourSpotToday = computed(() => t('eventDetail.reserveYourSpotToday'
                     <div class="order-1 md:order-none flex flex-col justify-center gap-5">
                         <div class="text-size-1 font-medium text-center md:text-start" v-html="reserveYourSpotToday"></div>
                         <hr class="border-primary-1000 border">
-                        <p class="text-size-5 font-medium text-secondary text-center md:text-start !leading-8 max-w-xl">{{ $t('eventDetail.secureYourSpotThroughTheRevenue MasterWebsite') }}</p>
+                        <p class="text-size-5 font-medium text-secondary text-center md:text-start !leading-6 lg:!leading-8 max-w-xl">{{ $t('eventDetail.secureYourSpotThroughTheRevenue MasterWebsite') }}</p>
                         <div class="hidden md:block bg-primary-1000 px-3 py-2 rounded-lg self-start">
                             <a class="text-white text-size-7" href="https://revenuedev.pt/sign-up" target="_blank">{{ $t('eventDetail.signIn') }}</a>
                         </div>

@@ -87,11 +87,11 @@ watch(popUp, (newVal) => {
                     <img class="h-5" src="@/assets/img/career/icon_1.svg" alt="icon">
                     <p class="text-size-6 text-secondary">{{ positionDetail.location }}</p>
                 </div>
-                <p class="text-size-5 text-secondary font-medium mt-5 !leading-8">{{ positionDetail.description }}</p>
+                <p class="text-size-5 text-secondary font-medium mt-5 !leading-6 lg:!leading-8">{{ positionDetail.description }}</p>
             </div>
             <div class="flex flex-col gap-5">
                 <h1 class="text-size-3 font-semibold text-primary-1000">{{ 'Area: ' + positionDetail.area.type }}</h1>
-                <p class="text-size-5 text-secondary font-medium mt-5 !leading-8">{{ positionDetail.area.description }}</p>
+                <p class="text-size-5 text-secondary font-medium mt-5 !leading-6 lg:!leading-8">{{ positionDetail.area.description }}</p>
             </div>
             <div class="flex flex-col gap-5">
                 <h1 class="text-size-3 font-semibold text-primary-1000">{{ $t('career.detailPage.responsibilities') }}</h1>

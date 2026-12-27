@@ -6,7 +6,7 @@
                 <div class="text-size-1 font-medium text-center md:text-start" v-html="subTitle"></div>
                 <hr class="border-primary-1000 border">
                 <div class="flex flex-grow">
-                    <p class="text-size-5 text-secondary font-medium !leading-8 max-w-xl">{{ description }}</p>
+                    <p class="text-size-5 text-secondary font-medium !leading-6 lg:!leading-8 max-w-xl">{{ description }}</p>
                 </div>
                 <div class="flex gap-5 flex-wrap">
                     <slot name="buttons"></slot>
