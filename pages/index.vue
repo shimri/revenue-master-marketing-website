@@ -29,7 +29,7 @@ const { data: testimonials } = await useAsyncData('home-testimonials', async () 
     <p class="hero-eyebrow">{{ $t('pmReview.eyebrow') }}</p>
     <h1 v-html="$t('home.intro')" />
     <p class="hero-description">{{ $t('home.subIntro') }}</p>
-    <div class="flex flex-wrap gap-3">
+    <div class="hero-actions">
       <DemoHotelButton />
       <NuxtLink :to="{ path: localePath({ name: 'resources-schedule-demo' }), query: { intent: 'trial' } }" class="hero-example-link">{{ $t('trial.cta') }}</NuxtLink>
       <NuxtLink :to="localePath({ name: 'resources-schedule-demo' })" class="hero-example-link">{{ $t('home.scheduleDemo') }}</NuxtLink>
@@ -131,7 +131,8 @@ const { data: testimonials } = await useAsyncData('home-testimonials', async () 
 .hero-copy h1 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.12; font-weight: 600; letter-spacing: -1.6px; margin-bottom: 24px; }
 .hero-copy :deep(h1 span) { color: #f4bda7; }
 .hero-description { font-size: 16px; line-height: 1.9; color: #efdad3; margin-bottom: 28px; }
-.hero-example-link { display: inline-flex; align-items: center; gap: 12px; border: 1px solid #8a6860; padding: 12px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: background .2s; }
+.hero-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.hero-example-link { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; border: 1px solid #8a6860; padding: 10px 12px; text-align: center; border-radius: 8px; font-size: 14px; font-weight: 600; transition: background .2s; }
 .hero-example-link:hover { background: #ffffff12; }
 .hero-topics { display: flex; flex-wrap: wrap; gap: 12px 20px; border-top: 1px solid #ffffff26; margin-top: 32px; padding-top: 20px; font-size: 11px; color: #e5c6bd; }
 .hero-media { position: relative; min-height: 550px; }

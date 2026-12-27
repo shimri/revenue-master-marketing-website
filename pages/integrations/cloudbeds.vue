@@ -15,7 +15,7 @@ const trialRoute = computed(() => ({ path: localePath({ name: 'resources-schedul
       <p class="text-lg leading-8 text-secondary">{{ $t('cloudbedsPage.description') }}</p>
       <div class="flex flex-wrap items-center gap-5 mt-6">
         <ButtonComponent @handle-click="$router.push(trialRoute)">{{ $t('trial.cta') }}</ButtonComponent>
-        <NuxtLink :to="localePath({ name: 'resources-schedule-demo' })" class="text-primary-1000 underline">{{ $t('home.scheduleDemo') }}</NuxtLink>
+        <NuxtLink :to="localePath({ name: 'resources-schedule-demo' })" class="w-full sm:w-auto text-center text-primary-1000 underline">{{ $t('home.scheduleDemo') }}</NuxtLink>
       </div>
       <p class="text-sm leading-6 text-secondary mt-4">{{ $t('trial.eligibility') }}</p>
     </div>
@@ -54,7 +54,7 @@ const trialRoute = computed(() => ({ path: localePath({ name: 'resources-schedul
     <p class="text-base leading-7 text-secondary mb-6">{{ $t('cloudbedsPage.finalDescription') }}</p>
     <div class="flex flex-wrap items-center gap-5">
       <ButtonComponent @handle-click="$router.push(trialRoute)">{{ $t('trial.cta') }}</ButtonComponent>
-      <NuxtLink :to="localePath({ name: 'resources-schedule-demo' })" class="text-primary-1000 underline">{{ $t('home.scheduleDemo') }}</NuxtLink>
+      <NuxtLink :to="localePath({ name: 'resources-schedule-demo' })" class="w-full sm:w-auto text-center text-primary-1000 underline">{{ $t('home.scheduleDemo') }}</NuxtLink>
     </div>
   </section>
 </template>
