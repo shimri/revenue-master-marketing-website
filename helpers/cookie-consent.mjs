@@ -5,7 +5,7 @@ export const CONSENT_KEY = 'rm.consent';
 /** Six months; after that the visitor is asked again. */
 export const CONSENT_MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
 /** The date at the top of the Cookie Policy, which a record of a choice names. Change both together, on the website and in the app. */
-export const POLICY_VERSION = '2026-12-26';
+export const POLICY_VERSION = '2026-12-30';
 
 /** @typedef {{ id: string, accepted: boolean, policyVersion: string, chosenAt: string }} ChoiceRecord */
 

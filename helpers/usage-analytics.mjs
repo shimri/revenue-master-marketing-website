@@ -8,9 +8,11 @@ const ALLOWED = new Set([
   // PostHog turns these into an anonymous count that changes every day, then drops the IP address.
   '$host', '$raw_user_agent', '$timezone', '$timezone_offset',
   '$browser', '$browser_version', '$os', '$os_version', '$device_type', '$browser_language_prefix',
-  'label', 'kind',
+  'label', 'kind', 'source',
 ]);
-const EVENTS = new Set(['$pageview', 'click']);
+/** Steps toward becoming a customer, each counted once it really happened. */
+const STEPS = new Set(['demo_requested']);
+const EVENTS = new Set(['$pageview', 'click', ...STEPS]);
 const CLICKABLE = 'a, button, summary, [role="button"], [role="link"], [role="tab"], [role="menuitem"], [role="switch"], [role="checkbox"]';
 const KIND = { A: 'link', BUTTON: 'button', SUMMARY: 'button' };
 
@@ -19,6 +21,30 @@ export function sitePage(pathname) {
   const parts = pathname.split('/').filter(Boolean);
   return `/${parts.map((part) => (/^[\w-]{1,40}$/.test(part) ? part : ':other')).join('/')}`;
 }
+
+/** Where a visit can come from. Only one of these names is ever sent, never the address itself. */
+const SOURCES = new Set(['linkedin', 'hotel-email', 'reddit', 'search', 'website', 'direct', 'other']);
+const SOURCE_HOSTS = [
+  ['linkedin', /(^|\.)linkedin\.com$|^lnkd\.in$|^com\.linkedin\.android$/],
+  ['reddit', /(^|\.)reddit\.com$|^com\.reddit\.frontpage$/],
+  ['search', /^(www\.)?(google\.[a-z.]{2,6}|bing\.com|duckduckgo\.com|ecosia\.org)$|^search\.(yahoo|brave)\.com$|^com\.google\.android\.googlequicksearchbox$/],
+  ['website', /^(get\.|www\.)?revenuemaster\.io$/],
+];
+
+/**
+ * Where the visit came from: the name in our own link (?utm_source=linkedin), or else the kind of site that linked here.
+ * @param {{ search?: string, referrer?: string }} visit
+ */
+export function sourceOf({ search, referrer }) {
+  const named = new URLSearchParams(search).get('utm_source')?.trim().toLowerCase();
+  if (named) return SOURCES.has(named) ? named : 'other';
+  if (!referrer) return 'direct';
+  const host = /^[a-z-]+:\/\/([^/?#:]+)/i.exec(referrer)?.[1].toLowerCase() ?? '';
+  return SOURCE_HOSTS.find(([, hosts]) => hosts.test(host))?.[0] ?? 'other';
+}
+
+// The app's own address, where a visit that starts here continues.
+const APP_HOST = 'revenuemaster.io';
 
 /** @param {string | null | undefined} text */
 const tidy = (text) => (text || '').replace(/\s+/g, ' ').trim();
@@ -33,13 +59,16 @@ const tidy = (text) => (text || '').replace(/\s+/g, ' ').trim();
  * }} options pageOf: the page's name, or null for a page that must not be measured.
  *   labelOf: the text to report for a click, or null when it may hold someone's data.
  */
-export function createUsageAnalytics({ key, importClient, getWindow = () => window, pageOf = sitePage, labelOf = (text) => text.slice(0, 80) }) {
+export function createUsageAnalytics({ key, importClient, getWindow = () => globalThis.window, pageOf = sitePage, labelOf = (text) => text.slice(0, 80) }) {
   let client = null;
   let wanted = false;
   let lastPath = null;
+  // Read at once, because the address changes with the first page change. There is no window while a page is built on the server.
+  const opened = getWindow();
+  const source = sourceOf({ search: opened?.location.search, referrer: opened?.document.referrer });
 
   function send(event, properties) {
-    if (client && pageOf(getWindow().location.pathname) !== null) client.capture(event, properties);
+    if (client && pageOf(getWindow().location.pathname) !== null) client.capture(event, { ...properties, source });
   }
 
   function clean(event) {
@@ -51,9 +80,19 @@ export function createUsageAnalytics({ key, importClient, getWindow = () => wind
     return { ...rest, properties: { ...Object.fromEntries(kept), $pathname: page, $current_url: origin + page } };
   }
 
+  /** The app is another site, so a link to it takes the name of the source along. */
+  function carrySource(element) {
+    if (!URL.canParse?.(element.href)) return;
+    const url = new URL(element.href);
+    if (url.hostname !== APP_HOST) return;
+    url.searchParams.set('utm_source', source);
+    element.href = url.href;
+  }
+
   function onClick({ target }) {
     const element = target?.closest?.(CLICKABLE);
     if (!element) return;
+    if (client) carrySource(element);
     const label = labelOf(tidy(element.getAttribute('aria-label')) || tidy(element.textContent));
     send('click', { kind: element.getAttribute('role') || KIND[element.tagName] || 'other', ...(label && { label }) });
   }
@@ -65,9 +104,15 @@ export function createUsageAnalytics({ key, importClient, getWindow = () => wind
     send('$pageview', {});
   }
 
+  function trackStep(step) {
+    if (STEPS.has(step)) send(step, {});
+  }
+
   return {
-    id: 'posthog',
+    // A new name asks every visitor again. Change it when more is collected than the last yes was about.
+    id: 'posthog-source',
     trackPage,
+    trackStep,
     async load() {
       wanted = true;
       try {
