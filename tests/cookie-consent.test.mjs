@@ -117,7 +117,8 @@ test('with a key, PostHog is the one optional tool and waits for a yes', () => {
 test('the policies name the analytics tool and say it loads only after a yes', () => {
   const policy = legalPages.pimLHCTRWtVzY4pSIhfAP.html;
   assert.match(policy, /does not set analytics, advertising or tracking cookies/);
-  assert.match(policy, /Usage analytics, only if you accept/);
+  assert.match(policy, /Usage analytics and error reports, only if you accept/);
+  assert.match(policy, /Our website sends no error reports/);
   assert.match(policy, /PostHog/);
   assert.match(policy, /does not load unless you accept/);
   assert.match(policy, /Cookie settings/);
