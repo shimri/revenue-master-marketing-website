@@ -1,4 +1,5 @@
 <script setup>
+import { reportStep } from '~/helpers/optional-tools.mjs';
 import { requestMessage, trialMessageLimit } from '~/helpers/trial-request.mjs';
 const { t, tm, rt } = useI18n();
 const route = useRoute();
@@ -23,6 +24,7 @@ async function submitForm() {
   try {
     await $fetch('/api/demo-requests', { method: 'POST', body: { ...formData, message: requestMessage(formData.message, isTrial.value) } });
     saved.value = true;
+    reportStep('demo_requested');
   } catch {
     error.value = t('pmReview.demo.error');
   } finally {

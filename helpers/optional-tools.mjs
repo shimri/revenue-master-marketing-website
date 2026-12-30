@@ -20,6 +20,9 @@ export const toolsFor = (key) => (key ? [createUsageAnalytics({
  * While the list is not empty the notice asks a real question (Decline / Accept) and `load` runs only after a yes.
  * Update the Cookie Policy (helpers/legal-pages.mjs) in the same change.
  *
- * @type {Array<{ id: string, load: () => void, stop?: () => void, trackPage?: () => void }>}
+ * @type {Array<{ id: string, load: () => void, stop?: () => void, trackPage?: () => void, trackStep?: (step: string) => void }>}
  */
 export const optionalTools = toolsFor(POSTHOG_PROJECT_KEY);
+
+/** Tells the tools that a step was finished. A tool that the visitor did not accept ignores it. */
+export const reportStep = (step) => optionalTools.forEach((tool) => tool.trackStep?.(step));

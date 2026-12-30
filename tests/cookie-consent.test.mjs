@@ -99,7 +99,7 @@ test('broken or blocked storage counts as no consent, and the choice holds for t
 
 test('without a PostHog project key there is no optional tool, so the notice only informs', () => {
   assert.deepEqual(toolsFor(''), []);
-  assert.deepEqual(optionalTools.map((tool) => tool.id), POSTHOG_PROJECT_KEY ? ['posthog'] : []);
+  assert.deepEqual(optionalTools.map((tool) => tool.id), POSTHOG_PROJECT_KEY ? ['posthog-source'] : []);
 });
 
 test('the key in this public file is a public project key, never a personal one', () => {
@@ -108,7 +108,7 @@ test('the key in this public file is a public project key, never a personal one'
 
 test('with a key, PostHog is the one optional tool and waits for a yes', () => {
   const tools = toolsFor('phc_x');
-  assert.deepEqual(tools.map((tool) => tool.id), ['posthog']);
+  assert.deepEqual(tools.map((tool) => tool.id), ['posthog-source']);
   const consent = createConsent({ tools });
   assert.equal(consent.asksForChoice, true);
   assert.equal(consent.choice(), null);
@@ -214,4 +214,11 @@ test('the notice sends an unsent choice on each page load', () => {
   const composable = readFileSync(new URL('../composables/useCookieNotice.js', import.meta.url), 'utf8');
   assert.match(composable, /send: sendChoice/);
   assert.match(composable, /start\(\) \{[^}]*sendUnsent\(\)/);
+});
+
+test('a visitor who accepted before we counted where visits come from is asked again', () => {
+  const storage = memory();
+  storage.setItem(CONSENT_KEY, JSON.stringify({ accepted: true, tools: ['posthog'], at: Date.now() }));
+  const consent = createConsent({ tools: toolsFor('phc_x'), storage });
+  assert.equal(consent.needsNotice(), true);
 });
